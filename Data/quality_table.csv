@@ -1,0 +1,518 @@
+System,ID,Force field,Protein_class,Spin_relaxation_quality,Chemical_shift_quality,SAXS_quality
+TonBCTD,256,amberff03ws (TIP4P/2005s),folded_curated,0.78,0.59,
+TonBCTD,241,DESamber (TIP4P-D),folded_curated,0.80,0.49,
+TonBCTD,259,amberff03ws (TIP4P/2005s),folded_curated,0.81,0.68,
+TonBCTD,258,amberff03ws (TIP4P/2005s),folded_curated,0.82,0.76,
+TonBCTD,242,amber99SB-ILDN (TIP4P-Ew),folded_curated,0.85,0.48,
+TonBCTD,248,DESamber (TIP4P-D),folded_curated,0.87,0.48,
+TonBCTD,236,amber99SBws (TIP4P/2005s),folded_curated,0.88,0.49,
+TonBCTD,249,DESamber (TIP4P-D),folded_curated,0.89,0.48,
+TonBCTD,238,amber99SBws (TIP4P/2005s),folded_curated,0.91,0.49,
+TonBCTD,244,amber99SB-ILDN (TIP4P-Ew),folded_curated,0.96,0.67,
+TonBCTD,237,amber99SBws (TIP4P/2005s),folded_curated,0.97,0.53,
+TonBCTD,260,amberff03ws (TIP4P/2005s),folded_curated,0.97,0.80,
+TonBCTD,239,amber99SBws (TIP4P/2005s),folded_curated,0.98,0.48,
+TonBCTD,247,DESamber (TIP4P-D),folded_curated,0.99,0.50,
+TonBCTD,245,amber99SB-ILDN (TIP4P-Ew),folded_curated,1.03,0.48,
+TonBCTD,240,amber99SBws (TIP4P/2005s),folded_curated,1.04,0.47,
+TonBCTD,241,amber99SB-ILDN (TIP4P-Ew),folded_curated,1.11,0.49,
+TonBCTD,257,amber99SB-disp (a99SB-disp water),folded_curated,1.21,0.50,
+TonBCTD,254,amber99SB-disp (a99SB-disp water),folded_curated,1.22,0.48,
+TonBCTD,243,amber99SB-ILDN (TIP4P-Ew),folded_curated,1.24,0.60,
+TonBCTD,255,amberff03ws (TIP4P/2005s),folded_curated,1.26,0.83,
+TonBCTD,251,amber99SB-disp (a99SB-disp water),folded_curated,1.32,0.47,
+TonBCTD,253,amber99SB-disp (a99SB-disp water),folded_curated,1.37,0.48,
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_02,515,DES-amber (TIP4P-D),unfolded,1.41,,0.32
+calmodulin,220,amber99SB-ILDN (TIP4P),partially_folded_curated,1.41,0.84,0.51
+TonBCTD,250,DESamber (TIP4P-D),folded_curated,1.42,0.47,
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_08,505,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,1.48,,0.34
+EN2 mutated,503,amberff03ws (unknown),partially_folded,1.51,0.45,
+SNAP25_noions,447,AMBER99SBWS (TIP4P/2005s),unfolded_curated,1.57,0.37,
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_05,521,DES-amber (TIP4P-D),unfolded,1.64,,0.35
+ChiZ_salt,175,DESAMBER (TIP4P-D),unfolded_curated,1.64,0.20,0.18
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_06,514,DES-amber (TIP4P-D),unfolded,1.68,,0.30
+ChiZ_salt,161,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,1.72,0.24,0.11
+ChiZ_salt,154,DESAMBER (TIP4P-D),unfolded_curated,1.74,0.17,0.09
+ChiZ_salt,163,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,1.80,0.15,0.13
+icl2,80,CHARMM36M (TIP4P),unfolded_curated,1.82,0.27,
+SNAP25_noions,436,AMBER99SBWS (TIP4P/2005s),unfolded_curated,1.85,0.28,
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_05,520,DES-amber (TIP4P-D),unfolded,1.87,,0.35
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_05,506,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,1.87,,0.39
+icl2,68,CHARMM36M (TIP4P),unfolded_curated,1.92,0.19,
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_00,524,DES-amber (TIP4P-D),unfolded,1.92,,0.30
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_03,519,DES-amber (TIP4P-D),unfolded,1.92,,0.33
+MANF,388,DESamber (TIP4P-D),partially_folded_curated,1.94,,
+icl2,64,CHARMM36M (TIP4P),unfolded_curated,1.96,0.24,
+ChiZ_salt,162,AMBER99SBWS (TIP4P/2005s),unfolded_curated,1.97,0.26,0.12
+asyn_salt,117,AMBER03WS (TIP4P/2005s),unfolded_curated,1.99,0.40,0.97
+ChiZ1-64,41,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,2.01,0.15,0.17
+MANF,387,DESamber (TIP4P-D),partially_folded_curated,2.01,,
+MANF,389,DESamber (TIP4P-D),partially_folded_curated,2.03,,
+asyn_salt,115,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.04,0.58,1.04
+calmodulin,192,amber99SB-ILDN (TIP4P),partially_folded_curated,2.05,0.88,1.91
+MANF,385,DESamber (TIP4P-D),partially_folded_curated,2.06,,
+ChiZ1-64,16,DESAMBER (TIP4P-D),unfolded_curated,2.10,0.23,0.04
+icl2,94,CHARMM36M (TIP4P),unfolded_curated,2.14,0.20,
+ChiZ1-64,24,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,2.15,0.15,0.16
+ChiZ_salt,157,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.17,0.29,0.18
+asyn_salt,130,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.17,0.59,0.96
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_07,516,DES-amber (TIP4P-D),unfolded,2.18,,0.32
+icl2,70,DESAMBER (TIP4P-D),unfolded_curated,2.22,0.13,
+ChiZ1-64,43,DESAMBER (TIP4P-D),unfolded_curated,2.24,0.28,0.09
+asyn_salt,105,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.24,0.54,1.18
+CDNF,351,amber99SBws (TIP4P/2005s),partially_folded_curated,2.25,0.60,
+icl2,72,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.26,0.24,
+MANF,402,amber99SB-disp (a99SB-disp water),partially_folded_curated,2.27,,
+MANF,394,amber99SB-disp (a99SB-disp water),partially_folded_curated,2.28,,
+icl2,54,CHARMM36M (TIP4P),unfolded_curated,2.28,0.26,
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_09,517,DES-amber (TIP4P-D),unfolded,2.29,,0.30
+EN2,424,amberff03ws (TIP4P/2005s),partially_folded_curated,2.30,0.37,
+icl2,84,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,2.30,0.15,
+icl2,78,DESAMBER (TIP4P-D),unfolded_curated,2.31,0.32,
+ChiZ_salt,171,DESAMBER (TIP4P-D),unfolded_curated,2.32,0.28,0.05
+icl2,56,DESAMBER (TIP4P-D),unfolded_curated,2.38,0.19,
+MANF,395,amber99SB-disp (a99SB-disp water),partially_folded_curated,2.39,,
+SNAP25_noions,440,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.39,0.37,
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_08,518,DES-amber (TIP4P-D),unfolded,2.40,,0.32
+MANF,383,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,2.42,,
+MANF,397,amber99SB-disp (a99SB-disp water),partially_folded_curated,2.42,,
+SNAP25_noions,444,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.45,0.35,
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_02,513,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,2.52,,0.70
+CDNF,290,amber99SB-ILDN (TIP4P),partially_folded_curated,2.52,0.67,
+icl2,179,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.53,0.22,
+CDNF,342,amberff03ws (TIP4P/2005s),partially_folded_curated,2.53,0.77,
+ChiZ_salt,160,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.54,0.23,0.09
+icl2,96,DESAMBER (TIP4P-D),unfolded_curated,2.55,0.19,
+ChiZ1-64,22,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,2.57,0.16,0.11
+MANF,399,amber99SBws (TIP4P/2005s),partially_folded_curated,2.58,,
+asyn,102,AMBER03WS (TIP4P/2005s),unfolded_curated,2.59,0.46,4.51
+EN2,42,AMBER99SBws (TIP4P/2005s),partially_folded_curated,2.63,0.34,
+ChiZ_salt,174,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.72,0.26,0.34
+CDNF,359,amber99SBws (TIP4P/2005s),partially_folded_curated,2.72,0.84,
+ChiZ1-64,33,DESAMBER (TIP4P-D),unfolded_curated,2.77,0.22,0.04
+PsTonB,453,Amber ff99SB-ILDN / TIP4P (TIP4P-Ew),folded_curated,2.80,0.73,
+ChiZ_salt,155,DESAMBER (TIP4P-D),unfolded_curated,2.80,0.23,0.29
+EN2,423,amber99SBws (TIP4P/2005s),partially_folded_curated,2.81,0.31,
+icl2,82,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.83,0.20,
+ChiZ_salt,170,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.83,0.25,0.32
+calmodulin,196,amberff03ws (TIP4P/2005s),partially_folded_curated,2.84,0.86,0.43
+ChiZ_salt,164,DESAMBER (TIP4P-D),unfolded_curated,2.85,0.21,0.03
+ChiZ1-64,11,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,2.86,0.28,0.48
+CDNF,328,amber99SBws (TIP4P/2005s),partially_folded_curated,2.92,0.78,
+MANF,386,DESamber (TIP4P-D),partially_folded_curated,2.92,,
+asyn_salt,116,AMBER99SBWS (TIP4P/2005s),unfolded_curated,2.93,0.57,1.41
+calmodulin,213,amberff03ws (TIP4P/2005s),partially_folded_curated,2.94,0.94,10.47
+MANF,404,amberff03ws (TIP4P/2005s),partially_folded_curated,2.96,,
+icl2,97,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,2.97,0.22,
+MANF,392,amber99SBws (TIP4P/2005s),partially_folded_curated,3.00,,
+asyn_salt,119,AMBER99SBWS (TIP4P/2005s),unfolded_curated,3.00,0.54,1.28
+calmodulin,211,amber99SB-ILDN (TIP4P),partially_folded_curated,3.03,0.90,16.82
+TonBCTD,252,amber99SB-disp (a99SB-disp water),folded_curated,3.07,0.50,
+calmodulin,227,amber99SB-ILDN (TIP4P),partially_folded_curated,3.07,0.81,2.67
+ChiZ1-64,32,DESAMBER (TIP4P-D),unfolded_curated,3.07,0.19,0.04
+CDNF,291,amber99SB-ILDN (TIP4P),partially_folded_curated,3.08,1.00,
+MANF,384,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,3.08,,
+CDNF,307,DESamber (TIP4P-D),partially_folded_curated,3.10,0.74,
+icl2,60,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,3.11,0.18,
+MANF,400,amber99SB-disp (a99SB-disp water),partially_folded_curated,3.12,,
+calmodulin,219,amber99SB-disp (a99SB-disp water),partially_folded_curated,3.15,0.64,0.86
+icl2,79,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,3.16,0.13,
+CDNF,364,amberff03ws (TIP4P/2005s),partially_folded_curated,3.16,0.82,
+MANF,381,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,3.18,,
+SNAP25_noions,439,AMBER03WS (TIP4P/2005s),unfolded_curated,3.19,0.38,
+asyn_salt,135,AMBER03WS (TIP4P/2005s),unfolded_curated,3.21,0.48,1.19
+MANF,398,amber99SBws (TIP4P/2005s),partially_folded_curated,3.25,,
+ChiZ_salt,178,CHARMM36M (TIP4P),unfolded_curated,3.25,0.26,0.63
+ChiZ1-64,19,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,3.28,0.20,0.03
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_04,522,DES-amber (TIP4P-D),unfolded,3.30,,0.32
+EN2,419,amberff03ws (TIP4P/2005),partially_folded_curated,3.31,0.58,
+MANF,401,amberff03ws (TIP4P/2005s),partially_folded_curated,3.34,,
+MANF,393,amberff03ws (TIP4P/2005s),partially_folded_curated,3.34,,
+CDNF,323,amber99SB-disp (a99SB-disp water),partially_folded_curated,3.40,0.58,
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_03,509,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,3.42,,1.03
+EN2,427,amber99SB-disp (a99SB-disp water),partially_folded_curated,3.43,0.37,
+calmodulin,216,amber99SBws (TIP4P/2005s),partially_folded_curated,3.45,0.82,3.52
+ChiZ1-64,35,AMBER99SBWS (TIP4P/2005s),unfolded_curated,3.46,0.23,0.41
+icl2,83,AMBER99SBWS (TIP4P/2005s),unfolded_curated,3.47,0.22,
+calmodulin,212,DESamber (TIP4P-D),partially_folded_curated,3.47,0.64,0.54
+CDNF,292,amber99SB-ILDN (TIP4P),partially_folded_curated,3.49,0.91,
+calmodulin,191,amber99SBws (TIP4P/2005s),partially_folded_curated,3.53,0.87,1.40
+calmodulin,233,amber99SBws (TIP4P/2005s),partially_folded_curated,3.55,0.77,2.47
+MANF,396,amber99SBws (TIP4P/2005s),partially_folded_curated,3.55,,
+ChiZ1-64,20,DESAMBER (TIP4P-D),unfolded_curated,3.58,0.16,0.32
+EN2,428,amberff03ws (TIP4P/2005s),partially_folded_curated,3.61,0.42,
+3_dynamics-files_production_runs-WT-DES_amber_tip4p_D_struc_01,523,DES-amber (TIP4P-D),unfolded,3.66,,0.36
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_06,512,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,3.67,,0.91
+ChiZ1-64,28,CHARMM36M (TIP4P),unfolded_curated,3.68,0.28,2.45
+icl2,67,AMBER99SBWS (TIP4P/2005s),unfolded_curated,3.68,0.20,
+icl2,85,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,3.70,0.13,
+CDNF,331,amberff03ws (TIP4P/2005s),partially_folded_curated,3.72,0.65,
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_01,508,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,3.73,,0.41
+MANF,403,amberff03ws (TIP4P/2005s),partially_folded_curated,3.75,,
+ChiZ1-64,12,CHARMM36M (TIP4P),unfolded_curated,3.78,0.26,0.88
+SNAP25_noions,443,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,3.80,0.26,
+ChiZ_salt,168,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,3.88,0.26,0.15
+ChiZ1-64,7,CHARMM36M (TIP4P),unfolded_curated,3.96,0.30,1.07
+calmodulin,199,amber99SBws (TIP4P/2005s),partially_folded_curated,3.98,0.85,0.19
+wrapping silk (AcSp1),235,AMBER99SBWS (TIP4P/2005s),partially_folded_curated,4.03,1.39,
+wrapping silk (AcSp1),187,AMBER99SBWS (TIP4P/2005s),partially_folded_curated,4.04,1.41,
+asyn_salt,132,DESAMBER (TIP4P-D),unfolded_curated,4.07,0.31,1.39
+ChiZ1-64,47,AMBER99SBWS (TIP4P/2005s),unfolded_curated,4.07,0.23,0.23
+EN2,415,amberff03ws (TIP4P/2005s),partially_folded_curated,4.09,0.48,
+icl2,101,AMBER03WS (TIP4P/2005s),unfolded_curated,4.10,0.22,
+icl2,75,DESAMBER (TIP4P-D),unfolded_curated,4.12,0.15,
+EN2,422,amber99SBws (TIP4P/2005s),partially_folded_curated,4.12,0.34,
+EN2,416,amber99SBws (TIP4P/2005s),partially_folded_curated,4.18,0.43,
+ChiZ_salt,166,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,4.18,0.24,0.76
+EN2,418,amberff03ws (TIP4P/2005s),partially_folded_curated,4.19,0.45,
+SNAP25_noions,431,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,4.20,0.35,
+MANF,382,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,4.22,,
+MANF,390,amberff03ws (TIP4P/2005s),partially_folded_curated,4.22,,
+calmodulin,209,amberff03ws (TIP4P/2005s),partially_folded_curated,4.26,0.91,0.41
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_07,507,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,4.27,,0.80
+wrapping silk (AcSp1),231,AMBER99SBWS (TIP4P/2005s),partially_folded_curated,4.28,0.71,
+asyn,77,AMBER03WS (TIP4P/2005s),unfolded_curated,4.32,0.53,7.03
+asyn,52,AMBER99SBWS (TIP4P/2005s),unfolded_curated,4.35,0.55,1.56
+CDNF,321,DESamber (TIP4P-D),partially_folded_curated,4.37,0.66,
+asyn,92,AMBER03WS (TIP4P/2005s),unfolded_curated,4.38,0.46,3.91
+SNAP25_noions,448,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,4.39,0.28,
+MANF,391,amber99SBws (TIP4P/2005s),partially_folded_curated,4.47,,
+calmodulin,234,DESamber (TIP4P-D),partially_folded_curated,4.51,0.64,0.28
+CDNF,316,DESamber (TIP4P-D),partially_folded_curated,4.52,0.72,
+CDNF,371,amber99SBws (TIP4P/2005s),partially_folded_curated,4.52,0.75,
+calmodulin,203,amber99SBws (TIP4P/2005s),partially_folded_curated,4.54,0.77,3.11
+EN2,407,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,4.55,0.41,
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_04,510,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,4.59,,0.80
+asyn,63,AMBER99SBWS (TIP4P/2005s),unfolded_curated,4.62,0.53,3.18
+EN2,420,amber99SBws (TIP4P/2005s),partially_folded_curated,4.67,0.32,
+ChiZ1-64,4,AMBER99SBWS (TIP4P/2005s),unfolded_curated,4.69,0.22,0.29
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_00,511,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,4.70,,0.77
+asyn_salt,111,AMBER03WS (TIP4P/2005s),unfolded_curated,4.79,0.61,1.67
+EN2,410,DESamber (TIP4P-D),partially_folded_curated,4.83,0.37,
+SNAP25_noions,446,AMBER03WS (TIP4P/2005s),unfolded_curated,4.88,0.42,
+CDNF,332,amber99SB-disp (a99SB-disp water),partially_folded_curated,4.88,0.59,
+asyn_salt,118,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,4.91,0.28,2.31
+asyn,73,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,4.92,0.40,4.06
+wrapping silk (AcSp1),217,AMBER99SBWS (TIP4P/2005s),partially_folded_curated,4.94,1.31,
+ChiZ_salt,158,CHARMM36M (TIP4P),unfolded_curated,4.98,0.25,2.23
+asyn_salt,113,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,5.00,0.51,1.43
+EN2,406,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,5.04,0.45,
+asyn,65,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,5.06,0.51,4.33
+calmodulin,224,amberff03ws (TIP4P/2005s),partially_folded_curated,5.06,0.89,1.11
+ChiZ1-64,36,CHARMM36M (TIP4P),unfolded_curated,5.12,0.27,3.21
+calmodulin,215,amber99SB-ILDN (TIP4P),partially_folded_curated,5.17,0.89,1.76
+3_dynamics-files_production_runs-WT-ff99SB_star_ILDN_HMS_C_g_corr_tip4p2005_struc_09,504,ff99SBstar-ILDN-HMS-Ccorr (TIP4P/2005),unfolded,5.24,,1.98
+MANF,380,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,5.25,,
+asyn_salt,112,AMBER03WS (TIP4P/2005s),unfolded_curated,5.28,0.51,1.91
+wrapping silk (AcSp1),184,AMBER03WS (TIP4P/2005s),partially_folded_curated,5.40,0.76,
+ChiZ_salt,156,CHARMM36M (TIP4P),unfolded_curated,5.42,0.33,1.02
+icl2,55,AMBER03WS (TIP4P/2005s),unfolded_curated,5.46,0.17,
+calmodulin,194,amber99SB-disp (a99SB-disp water),partially_folded_curated,5.53,0.73,0.41
+CDNF,299,DESamber (TIP4P-D),partially_folded_curated,5.55,0.52,
+asyn,81,AMBER03WS (TIP4P/2005s),unfolded_curated,5.59,0.60,7.63
+asyn,98,AMBER99SBWS (TIP4P/2005s),unfolded_curated,5.60,0.50,3.77
+EN2,412,DESamber (TIP4P-D),partially_folded_curated,5.61,0.32,
+ChiZ_salt,172,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,5.66,0.28,1.62
+asyn,87,AMBER03WS (TIP4P/2005s),unfolded_curated,5.66,0.69,6.64
+CDNF,367,amberff03ws (TIP4P/2005s),partially_folded_curated,5.70,0.96,
+CDNF,363,amber99SBws (TIP4P/2005s),partially_folded_curated,5.71,0.83,
+icl2,95,AMBER03WS (TIP4P/2005s),unfolded_curated,5.71,0.17,
+calmodulin,208,amberff03ws (TIP4P/2005s),partially_folded_curated,5.72,0.84,2.15
+EN2,425,amber99SB-disp (a99SB-disp water),partially_folded_curated,5.79,0.29,
+ChiZ1-64,18,CHARMM36M (TIP4P),unfolded_curated,5.82,0.31,3.73
+EN2,408,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,6.01,0.49,
+CDNF,353,amber99SB-disp (a99SB-disp water),partially_folded_curated,6.05,0.71,
+ChiZ_salt,169,AMBER03WS (TIP4P/2005s),unfolded_curated,6.07,0.16,0.44
+EN2,405,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,6.16,0.51,
+CDNF,288,amber99SB-ILDN (TIP4P),partially_folded_curated,6.21,0.67,
+SNAP25_noions,445,AMBER03WS (TIP4P/2005s),unfolded_curated,6.30,0.35,
+asyn,69,AMBER99SBWS (TIP4P/2005s),unfolded_curated,6.33,0.55,3.93
+EN2,409,amber99SB-ILDN (TIP4P-Ew),partially_folded_curated,6.35,0.49,
+wrapping silk (AcSp1),204,AMBER03WS (TIP4P/2005s),partially_folded_curated,6.37,1.38,
+CDNF,339,amber99SB-disp (a99SB-disp water),partially_folded_curated,6.44,0.51,
+SNAP25_noions,451,AMBER03WS (TIP4P/2005s),unfolded_curated,6.54,0.36,
+EN2,411,DESamber (TIP4P-D),partially_folded_curated,6.62,0.33,
+SNAP25_noions,437,CHARMM36M (TIP4P),unfolded_curated,6.73,0.48,
+EN2,413,DESamber (TIP4P-D),partially_folded_curated,6.73,0.25,
+ChiZ1-64,2,AMBER99SBWS (TIP4P/2005s),unfolded_curated,6.77,0.20,0.39
+icl2,58,AMBER03WS (TIP4P/2005s),unfolded_curated,6.79,0.15,
+ChiZ_salt,165,AMBER03WS (TIP4P/2005s),unfolded_curated,6.81,0.16,0.58
+calmodulin,230,DESamber (TIP4P-D),partially_folded_curated,6.89,0.73,0.42
+wrapping silk (AcSp1),223,AMBER03WS (TIP4P/2005s),partially_folded_curated,6.93,1.50,
+ChiZ_salt,167,CHARMM36M (TIP4P),unfolded_curated,6.95,0.30,6.43
+asyn,53,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,6.98,0.69,4.29
+asyn,91,DESAMBER (TIP4P-D),unfolded_curated,7.00,0.40,8.55
+Calmodulin,51,DESamber (unknown),partially_folded_curated,7.22,0.65,0.48
+calmodulin,210,DESamber (TIP4P-D),partially_folded_curated,7.22,0.65,0.48
+wrapping silk (AcSp1),195,AMBER99SBWS (TIP4P/2005s),partially_folded_curated,7.35,1.25,
+EN2,421,amber99SB-disp (a99SB-disp water),partially_folded_curated,7.40,0.38,
+SNAP25_noions,438,DESAMBER (TIP4P-D),unfolded_curated,7.42,0.46,
+asyn,93,DESAMBER (TIP4P-D),unfolded_curated,7.56,0.47,4.29
+asyn,66,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,7.59,0.63,4.19
+SNAP25_noions,441,CHARMM36M (TIP4P),unfolded_curated,7.59,0.63,
+EN2,414,DESamber (TIP4P-D),partially_folded_curated,7.61,0.42,
+asyn_salt,131,AMBER03WS (TIP4P/2005s),unfolded_curated,7.61,0.58,1.98
+ChiZ_salt,176,CHARMM36M (TIP4P),unfolded_curated,7.64,0.33,4.24
+ChiZ_salt,173,AMBER03WS (TIP4P/2005s),unfolded_curated,7.68,0.38,0.84
+wrapping silk (AcSp1),221,AMBER03WS (TIP4P/2005s),partially_folded_curated,7.78,1.34,
+asyn,89,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,7.79,0.52,6.42
+CDNF,349,amberff03ws (TIP4P/2005s),partially_folded_curated,7.92,0.79,
+SNAP25_noions,442,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,8.35,0.34,
+ChiZ_salt,152,AMBER03WS (TIP4P/2005s),unfolded_curated,8.37,0.14,0.72
+icl2,59,AMBER03WS (TIP4P/2005s),unfolded_curated,8.48,0.15,
+CDNF,313,DESamber (TIP4P-D),partially_folded_curated,8.51,0.60,
+asyn_salt,109,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,8.58,0.67,1.30
+SNAP25_noions,450,CHARMM36M (TIP4P),unfolded_curated,8.63,0.51,
+asyn,88,CHARMM36M (TIP4P),unfolded_curated,8.77,0.29,11.89
+calmodulin,198,amber99SB-disp (a99SB-disp water),partially_folded_curated,8.82,0.63,0.76
+ChiZ1-64,34,AMBER99SBWS (TIP4P/2005s),unfolded_curated,8.86,0.17,1.15
+EN2,417,amber99SB-disp (a99SB-disp water),partially_folded_curated,8.93,0.50,
+EN2,426,amber99SB-disp (a99SB-disp water),partially_folded_curated,9.08,0.37,
+wrapping silk (AcSp1),232,AMBER99SB-DISP (a99SB-disp water),partially_folded_curated,9.09,0.97,
+wrapping silk (AcSp1),190,AMBER99SB-DISP (a99SB-disp water),partially_folded_curated,9.23,0.60,
+CDNF,289,amber99SB-ILDN (TIP4P),partially_folded_curated,9.24,0.75,
+wrapping silk (AcSp1),202,DESAMBER (TIP4P-D),partially_folded_curated,9.25,0.60,
+SNAP25_noions,429,DESAMBER (TIP4P-D),unfolded_curated,9.25,0.58,
+ChiZ1-64,100,AMBER03WS (TIP4P/2005s),unfolded_curated,9.31,0.17,0.39
+calmodulin,222,DESamber (TIP4P-D),partially_folded_curated,9.37,0.72,0.45
+ChiZ_salt,159,AMBER03WS (TIP4P/2005s),unfolded_curated,9.41,0.14,0.60
+wrapping silk (AcSp1),206,DESAMBER (TIP4P-D),partially_folded_curated,9.43,1.18,
+ChiZ1-64,10,AMBER03WS (TIP4P/2005s),unfolded_curated,10.25,0.15,0.56
+asyn_salt,123,CHARMM36M (TIP4P),unfolded_curated,10.40,0.35,5.10
+CDNF,345,amber99SB-disp (a99SB-disp water),partially_folded_curated,10.44,0.65,
+wrapping silk (AcSp1),201,AMBER03WS (TIP4P/2005s),partially_folded_curated,10.61,1.47,
+wrapping silk (AcSp1),200,AMBER99SB-DISP (a99SB-disp water),partially_folded_curated,10.65,1.13,
+wrapping silk (AcSp1),193,DESAMBER (TIP4P-D),partially_folded_curated,10.73,1.22,
+asyn,86,AMBER99SBWS (TIP4P/2005s),unfolded_curated,10.74,0.53,3.14
+COR15A_monomer_repeat_06,496,OPLS_AA (TIP4P),partially_folded,11.00,,8.77
+wrapping silk (AcSp1),226,DESAMBER (TIP4P-D),partially_folded_curated,11.07,1.28,
+wrapping silk (AcSp1),188,DESAMBER (TIP4P-D),partially_folded_curated,11.07,1.40,
+wrapping silk (AcSp1),189,CHARMM36M (TIP4P),partially_folded_curated,11.21,1.07,
+wrapping silk (AcSp1),185,AMBER99SB-DISP (a99SB-disp water),partially_folded_curated,11.26,1.05,
+SNAP25_noions,430,CHARMM36M (TIP4P),unfolded_curated,11.62,0.68,
+COR15A_monomer_repeat_04,501,OPLS_AA (TIP4P),partially_folded,11.68,,14.36
+asyn_salt,137,DESAMBER (TIP4P-D),unfolded_curated,11.81,0.66,8.62
+COR15A_monomer_repeat_05,500,OPLS_AA (TIP4P),partially_folded,12.03,,4.84
+wrapping silk (AcSp1),225,CHARMM36M (TIP4P),partially_folded_curated,12.09,1.05,
+SNAP25_noions,434,DESAMBER (TIP4P-D),unfolded_curated,12.15,0.63,
+asyn_salt,106,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,12.19,1.05,1.32
+KRS1-72_salt,129,AMBER03WS (TIP4P/2005s),unfolded_curated,12.44,,
+KRS1-72_salt,143,AMBER03WS (TIP4P/2005s),unfolded_curated,12.68,,
+wrapping silk (AcSp1),207,AMBER99SB-DISP (a99SB-disp water),partially_folded_curated,12.76,1.04,
+KRS1-72_salt,108,AMBER03WS (TIP4P/2005s),unfolded_curated,12.78,,
+ChiZ1-64,3,AMBER03WS (TIP4P/2005s),unfolded_curated,12.88,0.18,0.66
+SNAP25_noions,433,DESAMBER (TIP4P-D),unfolded_curated,13.11,0.65,
+asyn,76,DESAMBER (TIP4P-D),unfolded_curated,13.17,0.95,7.58
+wrapping silk (AcSp1),214,CHARMM36M (TIP4P),partially_folded_curated,13.19,1.22,
+COR15A_monomer_repeat_02,502,OPLS_AA (TIP4P),folded,13.20,,17.24
+ChiZ1-64,44,AMBER03WS (TIP4P/2005s),unfolded_curated,13.21,0.15,0.63
+COR15A_monomer_repeat_08,498,OPLS_AA (TIP4P),folded,13.26,,17.41
+wrapping silk (AcSp1),228,CHARMM36M (TIP4P),partially_folded_curated,13.30,1.13,
+asyn_salt,103,CHARMM36M (TIP4P),unfolded_curated,13.41,0.80,5.99
+KRS1-72_salt,151,AMBER03WS (TIP4P/2005s),unfolded_curated,13.63,,
+COR15A_monomer_repeat_09,494,OPLS_AA (TIP4P),partially_folded,14.26,,10.85
+wrapping silk (AcSp1),197,CHARMM36M (TIP4P),partially_folded_curated,14.32,0.53,
+asyn,74,CHARMM36M (TIP4P),unfolded_curated,14.50,0.84,26.02
+asyn_salt,136,DESAMBER (TIP4P-D),unfolded_curated,14.94,0.62,1.68
+asyn_salt,133,CHARMM36M (TIP4P),unfolded_curated,15.09,1.37,4.60
+SNAP25_noions,432,AMBER99SBWS (TIP4P/2005s),unfolded_curated,15.26,0.68,
+COR15A_monomer_repeat_00,495,OPLS_AA (TIP4P),partially_folded,15.70,,11.64
+calmodulin,229,amber99SB-disp (a99SB-disp water),partially_folded_curated,15.94,0.86,0.57
+asyn,61,CHARMM36M (TIP4P),unfolded_curated,16.32,1.56,7.68
+ChiZ1-64,6,AMBER03WS (TIP4P/2005s),unfolded_curated,16.88,0.16,0.97
+COR15A_monomer_repeat_03,497,OPLS_AA (TIP4P),partially_folded,17.01,,16.50
+KRS1-72,14,AMBER03WS (TIP4P/2005s),unfolded_curated,17.16,,
+asyn_salt,114,CHARMM36M (TIP4P),unfolded_curated,17.32,0.81,24.81
+KRS1-72_salt,144,AMBER99SBWS (TIP4P/2005s),unfolded_curated,17.60,,
+COR15A_monomer_repeat_01,499,OPLS_AA (TIP4P),partially_folded,18.19,,4.96
+asyn,71,DESAMBER (TIP4P-D),unfolded_curated,18.49,1.43,11.72
+KRS1-72,31,AMBER03WS (TIP4P/2005s),unfolded_curated,18.65,,
+asyn,90,CHARMM36M (TIP4P),unfolded_curated,19.00,0.49,5.15
+asyn_salt,110,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,20.25,1.27,2.44
+KRS1-72_salt,177,AMBER03WS (TIP4P/2005s),unfolded_curated,20.30,,
+KRS1-72,99,AMBER03WS (TIP4P/2005s),unfolded_curated,20.42,,
+asyn,62,DESAMBER (TIP4P-D),unfolded_curated,20.75,1.71,11.26
+asyn_salt,120,DESAMBER (TIP4P-D),unfolded_curated,21.25,1.34,3.47
+calmodulin,205,amber99SB-disp (a99SB-disp water),partially_folded_curated,21.58,0.83,0.51
+KRS1-72_salt,128,AMBER99SBWS (TIP4P/2005s),unfolded_curated,21.68,,
+KRS1-72_salt,107,AMBER99SBWS (TIP4P/2005s),unfolded_curated,21.89,,
+KRS1-72,23,AMBER03WS (TIP4P/2005s),unfolded_curated,22.25,,
+KRS1-72,37,AMBER03WS (TIP4P/2005s),unfolded_curated,23.68,,
+KRS1-72_salt,127,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,24.32,,
+KRS1-72_salt,142,AMBER99SBWS (TIP4P/2005s),unfolded_curated,24.72,,
+KRS1-72,25,AMBER99SBWS (TIP4P/2005s),unfolded_curated,24.93,,
+KRS1-72_salt,146,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,25.05,,
+KRS1-72_salt,150,AMBER99SBWS (TIP4P/2005s),unfolded_curated,25.85,,
+asyn_salt,125,DESAMBER (TIP4P-D),unfolded_curated,26.84,1.57,3.28
+KRS1-72,38,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,27.45,,
+KRS1-72,45,AMBER99SBWS (TIP4P/2005s),unfolded_curated,27.74,,
+KRS1-72,49,AMBER99SBWS (TIP4P/2005s),unfolded_curated,27.85,,
+KRS1-72,46,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,28.07,,
+KRS1-72,21,AMBER99SBWS (TIP4P/2005s),unfolded_curated,28.43,,
+KRS1-72_salt,134,DESAMBER (TIP4P-D),unfolded_curated,29.01,,
+KRS1-72,13,DESAMBER (TIP4P-D),unfolded_curated,29.16,,
+SNAP25_noions,435,CHARMM36M (TIP4P),unfolded_curated,29.29,1.34,
+KRS1-72,27,AMBER99SBWS (TIP4P/2005s),unfolded_curated,30.31,,
+KRS1-72_salt,148,CHARMM36M (TIP4P),unfolded_curated,30.40,,
+KRS1-72_salt,124,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,30.91,,
+asyn_salt,104,CHARMM36M (TIP4P),unfolded_curated,30.94,1.74,16.38
+KRS1-72_salt,122,DESAMBER (TIP4P-D),unfolded_curated,30.94,,
+KRS1-72_salt,145,DESAMBER (TIP4P-D),unfolded_curated,31.21,,
+KRS1-72_salt,121,CHARMM36M (TIP4P),unfolded_curated,31.65,,
+KRS1-72_salt,139,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,31.95,,
+KRS1-72,15,DESAMBER (TIP4P-D),unfolded_curated,31.98,,
+KRS1-72,50,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,32.28,,
+KRS1-72,26,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,32.62,,
+KRS1-72,5,DESAMBER (TIP4P-D),unfolded_curated,33.31,,
+KRS1-72,30,DESAMBER (TIP4P-D),unfolded_curated,34.14,,
+KRS1-72,1,DESAMBER (TIP4P-D),unfolded_curated,34.75,,
+KRS1-72_salt,138,CHARMM36M (TIP4P),unfolded_curated,35.17,,
+KRS1-72_salt,149,DESAMBER (TIP4P-D),unfolded_curated,35.57,,
+KRS1-72,17,CHARMM36M (TIP4P),unfolded_curated,35.75,,
+KRS1-72,48,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,35.91,,
+KRS1-72,8,CHARMM36M (TIP4P),unfolded_curated,36.75,,
+KRS1-72_salt,141,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,37.34,,
+KRS1-72_salt,126,CHARMM36M (TIP4P),unfolded_curated,38.57,,
+KRS1-72,9,CHARMM36M (TIP4P),unfolded_curated,39.51,,
+KRS1-72_salt,140,DESAMBER (TIP4P-D),unfolded_curated,39.61,,
+KRS1-72_salt,147,CHARMM36M (TIP4P),unfolded_curated,39.97,,
+KRS1-72,39,CHARMM36M (TIP4P),unfolded_curated,44.33,,
+KRS1-72,40,CHARMM36M (TIP4P),unfolded_curated,49.14,,
+asyn,57,CHARMM36M (TIP4P),unfolded_curated,88.07,1.22,5.92
+SNAP25_noions,449,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,104.24,1.31,
+SNAP25_noions,452,DESAMBER (TIP4P-D),unfolded_curated,121.51,1.33,
+Galectin3_6QLR_LIGATE_cin-A00IR,469,Amber99SB-ILDN (unknown),folded_curated,886.60,0.67,
+Charged sequence with tris,285,amberff03ws (TIP4P/2005),unfolded_curated,,,
+Protein linker,270,DESAMBER (TIP4P-D),unfolded_curated,,,
+Charged sequence with NaCl,277,amberff03ws (TIP4P/2005),unfolded_curated,,,
+md_TonB_linkerAP_deprot_40mm,459,Amberff03ws (TIP4P/2005),unfolded_curated,,,
+md_EEVKP40_deprot,460,Amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,324,CHARMM36M (TIP4P),unfolded_curated,,,
+silk protein,293,DESAMBER (TIP4P-D),unfolded_curated,,,
+Protein linker,271,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,294,DESAMBER (TIP4P-D),unfolded_curated,,,
+"KKEEVKP linker, deprotonated, 40 mM NaCl, 10 mM CaCl2",476,amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,325,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,295,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,326,CHARMM36M (TIP4P),unfolded_curated,,,
+silk protein,327,DESAMBER (TIP4P-D),unfolded_curated,,0.46,
+yibk linear no salt,454,None (unknown),unfolded_curated,,,
+"KKEEVKP linker, protonated, 40 mM NaCl, 10 mM CaCl2",477,amberff03ws (TIP4P/2005s),unfolded_curated,,,
+Charged protonated sequence with CaCl,265,amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,296,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+md_TonB_linkerKP_deprot_40mm,461,Amberff03ws (TIP4P/2005),unfolded_curated,,,
+silk protein,297,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,329,AMBER03WS (TIP4P/2005s),unfolded_curated,,0.46,
+KEA3_RCT_WT_apo_repeat_06,478,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_07,479,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_09,493,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_05,480,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_00,470,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_01,471,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_04,481,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_08,492,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_02,472,CHARMM36m (TIP4P),partially_folded_curated,,,
+KEA3_RCT_WT_apo_repeat_03,473,CHARMM36m (TIP4P),partially_folded_curated,,,
+silk protein,330,DESAMBER (TIP4P-D),unfolded_curated,,0.69,
+Charged sequence with NaCl and phosphate,284,amberff03ws (TIP4P/2005),unfolded_curated,,,
+yibk cyclic 40mM NaCl,455,None (unknown),unfolded_curated,,,
+"KVEEV linker, deprotonated, 0 mM NaCl",482,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,333,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,0.58,
+silk protein,298,CHARMM36M (TIP4P),unfolded_curated,,,
+"KVEEV linker, protonated, 0 mM NaCl",483,DESAMBER (TIP4P-D),unfolded_curated,,,
+Charged sequence with NaCl,280,amberff03ws (TIP4P/2005),unfolded_curated,,,
+md_TonB_31-111_protonated,456,Amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,334,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,335,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+Protein linker,272,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,336,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+silk protein,337,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,338,CHARMM36M (TIP4P),unfolded_curated,,0.73,
+Charged sequence with NaCl,281,amberff03ws (TIP4P/2005),unfolded_curated,,,
+KKEEVAP protein linker,465,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,300,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+PA,474,None (unknown),unfolded_curated,,,
+Charged sequence with NaCl,266,amberff03ws (TIP4P/2005s),unfolded_curated,,,
+"KVEEV linker, protonated, 40 mM NaCl",484,DESAMBER (TIP4P-D),unfolded_curated,,,
+"KKVEE linker, protonated, 40 mM NaCl",485,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,301,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,340,AMBER03WS (TIP4P/2005s),unfolded_curated,,0.49,
+"KVEEV linker, deprotonated, 0 mM NaCl",486,amberff03ws (TIP4P/2005),unfolded_curated,,,
+silk protein,341,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,0.71,
+silk protein,343,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+md_TonB_linkerKP_prot_40mm,462,Amberff03ws (TIP4P/2005),unfolded_curated,,,
+Charged sequence with CaCl,267,amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,344,AMBER03WS (TIP4P/2005s),unfolded_curated,,0.66,
+Charged sequence with tris,286,amberff03ws (TIP4P/2005),unfolded_curated,,,
+silk protein,346,AMBER03WS (TIP4P/2005s),unfolded_curated,,0.54,
+PA,475,None (unknown),unfolded_curated,,,
+silk protein,302,CHARMM36M (TIP4P),unfolded_curated,,,
+silk protein,303,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+"KVEEV linker, deprotonated, 40 mM NaCl",487,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,347,CHARMM36M (TIP4P),unfolded_curated,,0.43,
+silk protein,348,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,0.43,
+silk protein,350,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,0.43,
+Protein linker,273,DESAMBER (TIP4P-D),unfolded_curated,,,
+Charged sequence with NaCl,278,amberff03ws (TIP4P/2005),unfolded_curated,,,
+yibk cyclic no salt,457,None (unknown),unfolded_curated,,,
+md_EEVKP40_prot,463,Amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,304,DESAMBER (TIP4P-D),unfolded_curated,,,
+Charged protonated sequence with NaCl,268,amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,352,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+silk protein,305,DESAMBER (TIP4P-D),unfolded_curated,,,
+Charged sequence with CaCl and phosphate,282,amberff03ws (TIP4P/2005),unfolded_curated,,,
+silk protein,306,CHARMM36M (TIP4P),unfolded_curated,,,
+silk protein,354,CHARMM36M (TIP4P),unfolded_curated,,0.44,
+silk protein,355,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+silk protein,308,CHARMM36M (TIP4P),unfolded_curated,,,
+silk protein,356,DESAMBER (TIP4P-D),unfolded_curated,,0.59,
+Protein linker,274,amberff03ws (TIP4P/2005),unfolded_curated,,,
+"KVEEV linker, protonated, 0 mM NaCl",488,amberff03ws (TIP4P/2005),unfolded_curated,,,
+silk protein,357,CHARMM36M (TIP4P),unfolded_curated,,0.60,
+silk protein,309,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,310,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+TonB,218,AMBER03WS (TIP4P/2005s),partially_folded_curated,,,
+silk protein,358,DESAMBER (TIP4P-D),unfolded_curated,,,
+KKEEVKP40_deprot,467,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,311,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+Protein linker,275,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,360,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,312,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,361,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,0.53,
+silk protein,362,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+KKEEVKP40_prot,468,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,365,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,366,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+Protein linker,276,DESAMBER (TIP4P-D),unfolded_curated,,,
+"KKVEE linker, deprotonated, 40 mM NaCl",489,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,368,CHARMM36M (TIP4P),unfolded_curated,,,
+silk protein,369,DESAMBER (TIP4P-D),unfolded_curated,,,
+silk protein,370,DESAMBER (TIP4P-D),unfolded_curated,,,
+Charged sequence protonated peptide,269,amberff03ws (TIP4P/2005),unfolded_curated,,,
+KKEEVAP protein linker,466,DESAMBER (TIP4P-D),unfolded_curated,,,
+Charged sequence with NaCl and phosphate,283,amberff03ws (TIP4P/2005),unfolded_curated,,,
+TonB low pH with CaCl,262,amberff03ws (TIP4P/2005s),partially_folded_curated,,,
+md_TonB_linkerAP_prot_40mm,464,Amberff03ws (TIP4P/2005),unfolded_curated,,,
+"KKEEVKP linker, deprotonated, 40 mM NaCl",490,amberff03ws (TIP4P/2005s),unfolded_curated,,,
+silk protein,372,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+Charged sequence peptide,263,amberff03ws (TIP4P/2005),unfolded_curated,,,
+silk protein,314,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+silk protein,315,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+silk protein,373,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+md_TonB_31-111_deprot_40mm,458,Amberff03ws (TIP4P/2005s),unfolded_curated,,,
+Charged sequence with tris,287,amberff03ws (TIP4P/2005),unfolded_curated,,,
+TonB low pH with NaCl,261,amberff03ws (TIP4P/2005s),partially_folded_curated,,,
+silk protein,374,AMBER03WS (TIP4P/2005s),unfolded_curated,,0.64,
+silk protein,375,CHARMM36M (TIP4P),unfolded_curated,,,
+"KKEEVKP linker, protonated, 40 mM NaCl",491,amberff03ws (TIP4P/2005s),unfolded,,,
+Charged sequence with NaCl,279,amberff03ws (TIP4P/2005),unfolded_curated,,,
+"TonB with CaCl, deprotonated",264,amberff03ws (TIP4P/2005s),partially_folded_curated,,,
+silk protein,317,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+silk protein,376,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+silk protein,318,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,319,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+silk protein,320,AMBER99SB-DISP (a99SB-disp water),unfolded_curated,,,
+silk protein,377,AMBER03WS (TIP4P/2005s),unfolded_curated,,,
+silk protein,378,AMBER99SBWS (TIP4P/2005s),unfolded_curated,,,
+silk protein,379,CHARMM36M (TIP4P),unfolded_curated,,,
+silk protein,322,CHARMM36M (TIP4P),unfolded_curated,,,

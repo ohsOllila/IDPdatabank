@@ -27,7 +27,7 @@ EXPERIMENT:
     ph:
     - 7.0
     ph_match:
-    - true
+    - false
     sequence:
     - SNAMTPVRPPHTPDPLNLRGPLDGPRWRRAEPAQSRRPGRSRPGGAPLRYHRTGVGMSRTGHGSRPV
     temperature:
@@ -46,7 +46,7 @@ EXPERIMENT:
     ph:
     - 7.0
     ph_match:
-    - true
+    - false
     sequence:
     - SNAMTPVRPPHTPDPLNLRGPLDGPRWRRAEPAQSRRPGRSRPGGAPLRYHRTGVGMSRTGHGSRPV
     temperature:
@@ -65,7 +65,7 @@ EXPERIMENT:
     ph:
     - 7.0
     ph_match:
-    - true
+    - false
     sequence:
     - SNAMTPVRPPHTPDPLNLRGPLDGPRWRRAEPAQSRRPGRSRPGGAPLRYHRTGVGMSRTGHGSRPV
     temperature:
@@ -111,3 +111,4 @@ TRJ:
 TRJLENGTH: 1500010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P-D
+PROTEIN_CLASS: unfolded

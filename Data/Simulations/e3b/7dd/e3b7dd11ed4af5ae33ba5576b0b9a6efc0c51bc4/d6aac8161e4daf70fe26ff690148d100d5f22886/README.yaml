@@ -186,3 +186,4 @@ TRJ:
 TRJLENGTH: 2000010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P-D
+PROTEIN_CLASS: unfolded

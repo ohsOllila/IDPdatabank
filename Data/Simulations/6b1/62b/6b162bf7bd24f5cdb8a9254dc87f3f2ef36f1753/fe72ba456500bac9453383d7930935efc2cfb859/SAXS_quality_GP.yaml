@@ -1,0 +1,23 @@
+[
+  {
+    "SAXS_gp_crps": 8.244901495727577e-05,
+    "SAXS_gp_crps_normalized": 0.06590269626772709,
+    "SAXS_gp_crps_sd_units": 3.2860346369826323,
+    "SAXS_gp_z_rmse": 5.014987895184803,
+    "SAXS_gp_mean_abs_z": 3.7468189007795076,
+    "SAXS_gp_coverage_68": 0.08456684107702295,
+    "SAXS_gp_coverage_95": 0.40203332476759895,
+    "SAXS_gp_relative_rmse": 0.1032581894731995,
+    "SAXS_scale_sim_to_experiment": 0.7155201211387809,
+    "SAXS_background": 0.00014158863768101606,
+    "SAXS_q_min_per_A": 0.00223814,
+    "SAXS_q_max_per_A": 0.486571,
+    "SAXS_q_points": 58,
+    "SAXS_fit_background": true,
+    "experiment": "10.3390/biom10060946",
+    "gp_nuts_diagnostics_passed": false,
+    "gp_inferred_noise_sigma": 2.2845709746304482e-05,
+    "gp_fitted_background": null,
+    "SAXS_gp_crps_interpretation": "gp_crps_sd_units: exact match to GP mean = 0.234; one and two predictive SDs = 0.602 and 1.453"
+  }
+]

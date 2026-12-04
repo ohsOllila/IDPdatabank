@@ -102,3 +102,4 @@ TRJ:
 TRJLENGTH: 1000010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P-Ew
+PROTEIN_CLASS: partially_folded

@@ -111,3 +111,4 @@ TRJ:
 TRJLENGTH: 1000010.0
 TYPEOFSYSTEM: protein
 water_model: a99SB-disp water
+PROTEIN_CLASS: folded

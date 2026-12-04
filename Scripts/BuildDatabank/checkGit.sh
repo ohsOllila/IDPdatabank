@@ -14,4 +14,5 @@ git status Data/Simulations/*/*/*/*/*quality*png
 git status Data/Simulations/*/*/*/*/*quality*yaml
 git status Data/Simulations/*/*/*/*/pbc_check.xvg
 git status Data/Simulations/*/*/*/*/stable_contacts.json
-
+git status Data/Simulations/*/*/*/*/spin_relaxation_chi2.yaml
+git status Data/Simulations/*/*/*/*/chemical_shift_chi2.yaml

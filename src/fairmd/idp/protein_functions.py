@@ -4362,42 +4362,7 @@ def run_bift(dat_path, label):
     correction_factor = np.loadtxt(scale_factor_path)[0, 1]
     return q_r, I_r, sigma_r, correction_factor
 
-from scipy.signal import savgol_filter
-_Q_REF = np.array([0.01, 0.05, 0.10, 0.20, 0.25, 0.30, 0.40, 0.50])
-_REL_REF = np.array([0.010, 0.010, 0.030, 0.070, 0.100, 0.200, 0.400, 0.800])
-def guess_sigma(q, I, q_in_nm=None, noise_scale=1.0, min_rel=0.01,
-                max_rel=1.0, window=11, polyorder=3):
-    """
-    sigma = max(literature relative error * |I|, local RMS of SG residuals)
-    noise_scale: multiplies the literature profile (2-5 for home-source or
-                 low-flux data, 0.5 for very good data).
-    """
-    q = np.asarray(q, float)
-    I = np.asarray(I, float)
-
-    # SAXS q is normally < ~1 in 1/Angstrom; in 1/nm it goes up to ~10
-    if q_in_nm is None:
-        q_in_nm = np.nanmax(q) > 2.0
-    q_A = q / 10.0 if q_in_nm else q
-
-    # Literature profile: log-log interpolation, power-law extrapolation above
-    rel = np.exp(np.interp(np.log(np.clip(q_A, 1e-6, None)),
-                           np.log(_Q_REF), np.log(_REL_REF)))
-    hi = q_A > _Q_REF[-1]
-    if hi.any():
-        slope = (np.log(_REL_REF[-1]) - np.log(_REL_REF[-2])) / \
-                (np.log(_Q_REF[-1]) - np.log(_Q_REF[-2]))
-        rel[hi] = _REL_REF[-1] * (q_A[hi] / _Q_REF[-1]) ** slope
-    rel = np.clip(rel * noise_scale, min_rel, max_rel)
-    sigma_lit = rel * np.abs(I)
-
-    # Residual-based estimate (only meaningful where the data are noisy)
-    w = min(window, len(I) if len(I) % 2 else len(I) - 1)
-    smooth = savgol_filter(I, window_length=w, polyorder=min(polyorder, w - 1))
-    resid = I - smooth
-    sigma_res = np.sqrt(np.convolve(resid**2, np.ones(w) / w, mode="same"))
-
-    return np.maximum(sigma_lit, sigma_res)
+from fairmd.idp.saxs_uncertainty import complete_saxs_uncertainties, guess_sigma
 
 
 
@@ -4420,16 +4385,7 @@ def read_experimental_dat(filename):
             I.append(I_val)
             sigma.append(sigma_val)
     q, I, sigma = np.array(q), np.array(I), np.array(sigma)
-    sigma[sigma < 0] = np.nan
-    good = ~np.isnan(sigma)
-    if not good.any():
-        # If sigma not found, guess q-dependent sigma from typical BioSAXS
-        # relative errors (see guess_sigma), floored by the SG residual noise
-        sigma = guess_sigma(q, I)
-        #print("GUESSED SIGMA:", sigma)
-    elif not good.all():
-        idx = np.arange(len(sigma))
-        sigma[~good] = np.interp(idx[~good], idx[good], sigma[good])
+    sigma, _ = complete_saxs_uncertainties(q, I, sigma)
     if q.max() > 2.0:
         q = q / 10.0
     #print(q,I,sigma)

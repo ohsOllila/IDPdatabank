@@ -10,9 +10,6 @@ from fairmd.idp.databankio import *
 from fairmd.idp.plottings import plotSimulation
 #from IPython.display import display, Markdown
 
-# This initializes the databank and stores the information of all simulations into a list.
-# Each list item contains the information from README.yaml file of the given simulation.
-systems = initialize_databank()
 
 
 
@@ -107,30 +104,43 @@ def blast_sequence(sequence, top_n=5, email="samuli.ollila@vtt.fi",
 
 
 
-for system in systems:
-
-    path = os.path.join(NMLDB_SIMU_PATH, system['path'])
-    output_file = path + 'cross_link_data.yaml'
-
-    if os.path.isfile(output_file):
-        print(output_file, ' found')
-        continue
-
-    print('generating: ', output_file)
-    
-    sequence = system['COMPOSITION']['PROTEIN']['SEQUENCE']
-    print(sequence)
-    results = blast_sequence(sequence)
-
-    print("\n--- UniProt hits ---")
-    for hit in results["uniprot"]:
-        print(hit)
-
-    print("\n--- PDB hits ---")
-    for hit in results["pdb"]:
-        print(hit)
-
+def write_cross_link_data(sequence, output_file, **blast_kwargs):
+    """BLAST a sequence and save the UniProt/PDB hits to output_file (YAML)."""
+    results = blast_sequence(sequence, **blast_kwargs)
     with open(output_file, "w") as f:
         yaml.dump(results, f, sort_keys=False)
+    return results
 
-    print(output_file, ' Saved')
+
+if __name__ == "__main__":
+    # This initializes the databank and stores the information of all simulations into a list.
+    # Each list item contains the information from README.yaml file of the given simulation.
+    systems = initialize_databank()
+
+    for system in systems:
+
+        path = os.path.join(NMLDB_SIMU_PATH, system['path'])
+        output_file = path + 'cross_link_data.yaml'
+
+        if os.path.isfile(output_file):
+            print(output_file, ' found')
+            continue
+
+        print('generating: ', output_file)
+
+        sequence = system['COMPOSITION']['PROTEIN']['SEQUENCE']
+        print(sequence)
+        results = blast_sequence(sequence)
+
+        print("\n--- UniProt hits ---")
+        for hit in results["uniprot"]:
+            print(hit)
+
+        print("\n--- PDB hits ---")
+        for hit in results["pdb"]:
+            print(hit)
+
+        with open(output_file, "w") as f:
+            yaml.dump(results, f, sort_keys=False)
+
+        print(output_file, ' Saved')

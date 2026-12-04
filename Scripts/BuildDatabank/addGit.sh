@@ -14,3 +14,5 @@ git add Data/Simulations/*/*/*/*/*quality*png
 git add Data/Simulations/*/*/*/*/*quality*yaml
 git add Data/Simulations/*/*/*/*/pbc_check.xvg
 git add Data/Simulations/*/*/*/*/stable_contacts.json
+git add Data/Simulations/*/*/*/*/spin_relaxation_chi2.yaml
+git add Data/Simulations/*/*/*/*/chemical_shift_chi2.yaml

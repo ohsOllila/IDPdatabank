@@ -43,15 +43,24 @@ EXPERIMENT:
     temperature_match:
     - true
   saxs:
-    alignment_score: []
-    ionic_strength: []
-    ionic_strength_match: []
-    path: []
-    ph: []
-    ph_match: []
-    sequence: []
-    temperature: []
-    temperature_match: []
+    alignment_score:
+    - -1
+    ionic_strength:
+    - 0.4125
+    ionic_strength_match:
+    - false
+    path:
+    - SASDCQ2
+    ph:
+    - 7.5
+    ph_match:
+    - true
+    sequence:
+    - ADQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGNGTIDFPEFLTMMARKMKDTDSEEEIREAFRVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK
+    temperature:
+    - 295.0
+    temperature_match:
+    - true
   spin_relaxation:
     alignment_score:
     - -1
@@ -111,3 +120,4 @@ TRJ:
 TRJLENGTH: 1000010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P-D
+PROTEIN_CLASS: partially_folded

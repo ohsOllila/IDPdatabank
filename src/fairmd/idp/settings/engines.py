@@ -110,6 +110,12 @@ gromacs_dict = {
         "REQUIRED": True,
         "TYPE": "string",
     },
+    # Curated folding class: folded, partially_folded or unfolded.
+    # Required for new protein simulations (enforced in AddData.py).
+    "PROTEIN_CLASS": {
+        "REQUIRED": False,
+        "TYPE": "string",
+    },
     "TEMPERATURE": {
         "REQUIRED": False,
         "TYPE": "integer",
@@ -216,6 +222,12 @@ amber_dict = {
         "REQUIRED": True,
         "TYPE": "string",
     },
+    # Curated folding class: folded, partially_folded or unfolded.
+    # Required for new protein simulations (enforced in AddData.py).
+    "PROTEIN_CLASS": {
+        "REQUIRED": False,
+        "TYPE": "string",
+    },
     "TEMPERATURE": {
         "REQUIRED": False,
         "TYPE": "integer",
@@ -318,6 +330,12 @@ namd_dict = {
     },
     "SYSTEM": {
         "REQUIRED": True,
+        "TYPE": "string",
+    },
+    # Curated folding class: folded, partially_folded or unfolded.
+    # Required for new protein simulations (enforced in AddData.py).
+    "PROTEIN_CLASS": {
+        "REQUIRED": False,
         "TYPE": "string",
     },
     "TEMPERATURE": {
@@ -433,6 +451,12 @@ openmm_dict = {
     },
     "SYSTEM": {
         "REQUIRED": True,
+        "TYPE": "string",
+    },
+    # Curated folding class: folded, partially_folded or unfolded.
+    # Required for new protein simulations (enforced in AddData.py).
+    "PROTEIN_CLASS": {
+        "REQUIRED": False,
         "TYPE": "string",
     },
     "TEMPERATURE": {

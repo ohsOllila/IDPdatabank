@@ -117,3 +117,4 @@ TRJLENGTH: 1000010.0
 TYPEOFSYSTEM: protein
 WARNINGS: rotation removed
 water_model: null
+PROTEIN_CLASS: folded

@@ -53,7 +53,7 @@ When the package is not installed from a clone of this repository, set
 
 ## Quality table
 
-To create `quality_table.csv` without running the plotting notebook:
+To create `Data/quality_table.csv` without running the plotting notebook:
 
 ```bash
 python Scripts/AnalyzeDatabank/create_quality_table.py
@@ -61,9 +61,12 @@ python Scripts/AnalyzeDatabank/create_quality_table.py
 
 The script reads existing `spin_relaxation_chi2.yaml`,
 `chemical_shift_chi2.yaml`, `SAXS_quality.yaml`, and `stable_contacts.json`
-results. It reproduces the notebook's reduced-chi-squared table, including
-curated protein classes, sorted by `Total_quality` (spin relaxation plus
-chemical shift; SAXS is kept separate). Missing scores are left blank.
+results. It uses the notebook's reduced-chi-squared scores and curated protein
+classes, ranked by `Spin_relaxation_quality` in ascending order (lower is better).
+Simulations without spin-relaxation scores are placed last. Chemical-shift and
+SAXS scores are included separately; there is no total-quality column.
+Missing scores are left blank. Quality values are written with
+two decimal places; calculations and sorting use unrounded values.
 It does not calculate new analysis results or create plots.
 
 On the first run, the existing `water_model.py` detector uses local TPR files
@@ -77,7 +80,7 @@ its `water_model` field.
 Use `--gmx /path/to/gmx` for a GROMACS executable outside `PATH`,
 `--simulations /path/to/Data/Simulations` to select another simulation tree,
 or `--output /path/to/quality_table.csv` to change the output location
-(default: the current directory).
+(default: `Data/quality_table.csv` in this repository).
 
 ## Development
 

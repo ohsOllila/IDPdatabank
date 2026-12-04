@@ -163,6 +163,14 @@ BUFFER_MOLECULE_DATA: Dict[str, Dict[str, Any]] = {
         {"min_ph": 6.1, "max_ph": 14, "charges": [-1], "stoichiometry": [1]}
     ]
     },
+    # Approximate dominant net charge using pKa 7.2; counterions are not included.
+    "MOPS": {
+        "ph_dependent": True,
+        "ph_ranges": [
+            {"min_ph": 0, "max_ph": 7.2, "charges": [0], "stoichiometry": [1]},
+            {"min_ph": 7.2, "max_ph": 14, "charges": [-1], "stoichiometry": [1]},
+        ],
+    },
     "EDTA": {
     "ph_dependent": True,
     "ph_ranges": [

@@ -107,3 +107,4 @@ TRJ:
 TRJLENGTH: 1082010.0
 TYPEOFSYSTEM: protein
 water_model: null
+PROTEIN_CLASS: partially_folded
