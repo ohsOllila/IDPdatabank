@@ -1,0 +1,33 @@
+Sample_component:
+-   Concentration_val: '1.1'
+    Concentration_val_units: mg/ml
+    Mol_common_name: Calmodulin-1
+    Type: null
+-   Concentration_val: '25'
+    Concentration_val_units: mM
+    Isotopic_labeling: natural abundance
+    Mol_common_name: MOPS
+    Type: null
+-   Concentration_val: '250'
+    Concentration_val_units: mM
+    Isotopic_labeling: natural abundance
+    Mol_common_name: sodium chloride
+    Type: null
+-   Concentration_val: '50'
+    Concentration_val_units: mM
+    Isotopic_labeling: natural abundance
+    Mol_common_name: potassium chloride
+    Type: null
+-   Concentration_val: '2'
+    Concentration_val_units: mM
+    Isotopic_labeling: natural abundance
+    Mol_common_name: TCEP
+    Type: null
+-   Concentration_val: '0.1'
+    Concentration_val_units: '% '
+    Isotopic_labeling: natural abundance
+    Mol_common_name: sodium azide
+    Type: null
+Sample_condition_variable:
+    ph: '7.5'
+    temperature: '295'
