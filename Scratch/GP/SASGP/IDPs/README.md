@@ -148,6 +148,37 @@ Outputs under `IDPs/outputs/databank_quality/`:
   `outputs/synthetic_truth_bift_binary/plots/`.
 - `test_synthetic_truth.py`: tests for the truth model, chi-squared convention,
   and exact discrepancy.
+- `rg_kl.py` + `run_rg_kl.py`: compare GP-derived experimental Rg
+  distributions with the per-frame Rg distribution of every linked
+  simulation's `gmx gyrate` trace (`gyrate.xvg`), using grid KDEs (Silverman
+  bandwidth) and KL divergence in both directions plus Jensen-Shannon, all in
+  nats. Two experimental routes are compared against the same traces:
+  - P(r)-moment posterior from saxs_gp_rg_samples.csv (Rg^2 = M2/(2M0)), shown
+    as the blue posterior fill and the red line. M2 is dominated by the far
+    tail r > ~100 A of the unconstrained P(r), so for alpha-synuclein it
+    overstates the size (SASDQJ7/K7: 5.17/4.69 nm vs ~4.5/4.4 nm below).
+  - Posterior-predictive Guinier route (`guinier_uq.py`): sample the GP's
+    low-q curve (q <= --guinier-q-max, default 0.12) over the hyperparameter
+    posterior, fit I(q) = A exp(-Rg^2 q^2/3) + B to every curve sample, and
+    take the Rg distribution of all curve fits (magenta line; cached per
+    experiment as saxs_gp_guinier_draws.npz). This is the experimental Rg to
+    use; the moment route is kept for context.
+  Run `IDPs/.venv/bin/python IDPs/run_rg_kl.py` (options: `--guinier-q-max`,
+  `--guinier-curve-samples`, `--burn-in-ps`, `--max-draws/--max-frames`,
+  `--no-plots`); writes `outputs/rg_kl/rg_kl_scores.csv` (moment columns,
+  Guinier columns, and per-simulation JS against both distributions) and
+  per-experiment density plots `rg_kl_<experiment>.png` with simulations
+  colored by JS score. JS saturates at ln 2 = 0.693 when the two Rg supports
+  do not overlap, so ordering in that regime comes from the large KL values.
+- `guinier_uq.py`: Guinier Rg on the GP predictive marginal. `guinier_fit` is
+  the weighted point estimate with first-order error propagation (also the
+  interface `saxs_gp_fit._plot_fit` imports as `guinier`);
+  `posterior_guinier_draws` produces the full per-curve Rg distribution.
+- `test_guinier_uq.py`: analytic-Gaussian recovery, `_plot_fit` unpacking,
+  and a hermetic end-to-end test of the posterior-predictive pipeline on a
+  synthetic cached fit (truth Rg recovered within 0.6 nm).
+- `test_rg_kl.py`: trace reader, KDE, and KL/JS tests (includes the analytic
+  Gaussian KL and the zero-density underflow edge case).
 - `gp_quality_function.py` has been promoted into the main codebase and
   removed from Scratch: the fitting code now lives in
   `src/fairmd/idp/saxs_gp_fit.py` (run databank-wide by
