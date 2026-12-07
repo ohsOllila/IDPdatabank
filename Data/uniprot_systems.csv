@@ -1,41 +1,42 @@
-UniProt ID,Protein name,System IDs,Similarity (%),Chemical shift,SAXS,Spin relaxation,Best simulation ID,Spin relaxation quality
-O25899,Protein TonB,"241, 251, 236, 252, 243, 237, 253, 254, 242, 255, 238, 241, 256, 239, 257, 258, 259, 244, 245, 240, 247, 260, 248, 249, 250",96.74,Yes,No,Yes,256,0.78
-P0DP23,Calmodulin-1,"191, 192, 194, 196, 198, 199, 203, 205, 208, 209, 210, 211, 212, 213, 215, 216, 219, 220, 222, 224, 227, 229, 230, 51, 233, 234",100.0,Yes,Yes,Yes,220,1.41
-Q42512-2,"Isoform 2 of Protein COLD-REGULATED 15A, chloroplastic","514, 504, 515, 516, 494, 505, 517, 506, 507, 508, 509, 495, 518, 510, 519, 496, 497, 520, 521, 511, 522, 498, 499, 512, 500, 523, 513, 501, 524, 502",100.0,No,Yes,Yes,515,1.41
-Q05917,Homeobox protein engrailed-2,"410, 415, 416, 503, 417, 405, 406, 411, 418, 407, 419, 420, 421, 422, 412, 408, 423, 424, 425, 409, 413, 42, 426, 427, 414, 428",100.0,Yes,No,Yes,503,1.51
-P60877,Synaptosomal-associated protein 25,"429, 430, 433, 434, 436, 438, 439, 440, 441, 444, 445, 446, 447, 451",97.57,Yes,No,Yes,447,1.57
-I6YA32,Cell wall hydrolase ChiZ,"152, 2, 3, 4, 154, 155, 6, 157, 10, 159, 160, 16, 20, 162, 164, 165, 100, 32, 169, 170, 33, 34, 35, 171, 173, 174, 43, 175, 44, 47",95.31,Yes,Yes,Yes,175,1.64
-I6YA32,Cell wall hydrolase ChiZ,"178, 156, 7, 11, 158, 12, 161, 18, 19, 22, 24, 163, 166, 28, 167, 168, 36, 172, 41, 176",100.0,Yes,Yes,Yes,161,1.72
-Q6P5W5,Zinc transporter ZIP4,"54, 60, 64, 68, 79, 80, 84, 85, 94, 97",100.0,Yes,No,Yes,80,1.82
-P0C5H9,Mesencephalic astrocyte-derived neurotrophic factor,"390, 391, 394, 395, 396, 397, 386, 381, 382, 399, 387, 401, 384, 388, 403",100.0,No,No,Yes,388,1.94
-P37377,Alpha-synuclein,"52, 105, 111, 69, 76, 117, 77, 81, 119, 86, 91, 92, 93, 130, 131, 132, 136, 137",99.29,Yes,Yes,Yes,117,1.99
-P0C5H9,Mesencephalic astrocyte-derived neurotrophic factor,"380, 392, 393, 385, 398, 383, 400, 402, 389, 404",98.73,No,No,Yes,389,2.03
-P37840,Alpha-synuclein,"53, 104, 106, 57, 61, 62, 63, 66, 110, 112, 71, 115, 116, 120, 125, 87, 102, 133, 135, 98",100.0,Yes,Yes,Yes,115,2.04
-Q6P5W5,Zinc transporter ZIP4,"55, 56, 58, 59, 67, 70, 72, 75, 78, 82, 179, 83, 101, 95, 96",88.46,Yes,No,Yes,70,2.22
-Q49AH0,Cerebral dopamine neurotrophic factor,"323, 328, 288, 331, 332, 289, 290, 299, 339, 342, 345, 349, 351, 359, 313, 363, 367, 291, 316, 321",100.0,No,No,Yes,351,2.25
-Q51368,Protein TonB,453,100.0,Yes,No,Yes,453,2.8
-Q49AH0,Cerebral dopamine neurotrophic factor,"353, 307, 364, 371, 292",98.14,No,No,Yes,307,3.1
-P60877,Synaptosomal-associated protein 25,"431, 432, 435, 437, 442, 443, 448, 449, 450, 452",98.06,Yes,No,Yes,443,3.8
-Q64K55,Aciniform spidroin 1 (Fragment),"190, 193, 195, 188, 197, 200, 201, 202, 204, 184, 206, 207, 214, 217, 221, 223, 225, 185, 226, 228, 189, 231, 232, 187, 235",100.0,Yes,No,Yes,235,4.03
-P37377,Alpha-synuclein,"103, 109, 65, 73, 74, 113, 114, 118, 123, 88, 89, 90",100.0,Yes,Yes,Yes,118,4.91
-Q15046,Lysine--tRNA ligase,"1, 140, 142, 143, 144, 5, 107, 108, 13, 14, 15, 145, 21, 23, 25, 99, 27, 30, 31, 122, 37, 177, 128, 149, 150, 129, 151, 45, 134, 49",98.61,No,No,Yes,129,12.44
-Q15046,Lysine--tRNA ligase,"138, 139, 141, 8, 9, 17, 146, 26, 147, 121, 124, 38, 148, 126, 39, 40, 127, 46, 48, 50",100.0,No,No,Yes,127,24.32
-P17931,Galectin-3,469,100.0,Yes,No,Yes,469,886.6
-A0A2R2JFW7,Arginase,"327, 329, 330, 333, 338, 340, 341, 344, 346, 347, 348, 350, 354, 356, 357, 361, 374",100.0,Yes,No,No,,
-A0A4U5TV66,"Beta-1,4-galactosyltransferase 1","485, 489",100.0,No,No,No,,
-A0A8B4QCX4,DNA/RNA non-specific endonuclease,"467, 468",93.8,No,No,No,,
-A0A143HPR9,Energy transducer TonB,"477, 490, 491",85.7,No,No,No,,
-Q5RA68,Hydroxysteroid dehydrogenase-like protein 2,460,72.73,No,No,No,,
-A0ABT4DFL3,Large-conductance mechanosensitive channel,"465, 466",88.2,No,No,No,,
-A0A8T2DT21,NAD(P)-binding domain superfamily,"478, 479, 493, 480, 470, 471, 481, 492, 472, 473",99.6,No,No,No,,
-O25899,Protein TonB,"461, 456, 462, 218, 458, 264",100.0,No,No,No,,
-Q9ZJP4,Protein TonB,459,96.77,No,No,No,,
-O25899,Protein TonB,464,91.1,No,No,No,,
-O25899,Protein TonB,"262, 261",82.81,No,No,No,,
-Q99109,Repellent protein 1,"285, 277, 284, 280, 281, 286, 278, 282, 283, 287, 279",68.18,No,No,No,,
-P19837,Spidroin-1,"324, 293, 294, 325, 295, 326, 296, 297, 298, 334, 335, 336, 337, 300, 301, 343, 302, 303, 304, 352, 305, 306, 355, 308, 309, 310, 358, 311, 360, 312, 362, 365, 366, 368, 369, 370, 372, 314, 315, 373, 375, 317, 376, 318, 319, 320, 377, 378, 379, 322",91.18,No,No,No,,
-P18475,Tyrosine-protein kinase receptor torso,"476, 265, 266, 267, 268",71.43,No,No,No,,
-A0A5N5TBZ4,Uncharacterized protein (Fragment),463,85.2,No,No,No,,
-Q9HU57,tRNA (cytidine(34)-2'-O)-methyltransferase,457,100.0,No,No,No,,
-A0KEQ6,tRNA (cytidine(34)-2'-O)-methyltransferase,454,78.15,No,No,No,,
-P0AGJ7,tRNA (cytidine(34)-2'-O)-methyltransferase,455,77.33,No,No,No,,
+UniProt ID,Protein name,Similarity (%),Best simulation ID,Spin relaxation quality,Chemical shift quality,SAXS quality,System IDs
+O25899,Protein TonB,96.74,256,0.78,0.59,NA,"241, 251, 236, 252, 243, 237, 253, 254, 242, 255, 238, 241, 256, 239, 257, 258, 259, 244, 245, 240, 247, 260, 248, 249, 250"
+P0DP23,Calmodulin-1,100.0,220,1.41,0.84,0.51,"191, 192, 194, 196, 198, 199, 203, 205, 208, 209, 210, 211, 212, 213, 215, 216, 219, 220, 222, 224, 227, 229, 230, 51, 233, 234"
+Q42512-2,"Isoform 2 of Protein COLD-REGULATED 15A, chloroplastic",100.0,515,1.41,NA,0.32,"514, 504, 515, 516, 494, 505, 517, 506, 507, 508, 509, 495, 518, 510, 519, 496, 497, 520, 521, 511, 522, 498, 499, 512, 500, 523, 513, 501, 524, 502"
+Q05917,Homeobox protein engrailed-2,100.0,503,1.51,0.45,NA,"410, 415, 416, 503, 417, 405, 406, 411, 418, 407, 419, 420, 421, 422, 412, 408, 423, 424, 425, 409, 413, 42, 426, 427, 414, 428"
+P60877,Synaptosomal-associated protein 25,97.57,447,1.57,0.37,NA,"429, 430, 433, 434, 436, 438, 439, 440, 441, 444, 445, 446, 447, 451"
+I6YA32,Cell wall hydrolase ChiZ,95.31,175,1.64,0.2,0.18,"152, 2, 3, 4, 154, 155, 6, 157, 10, 159, 160, 16, 20, 162, 164, 165, 100, 32, 169, 170, 33, 34, 35, 171, 173, 174, 43, 175, 44, 47"
+I6YA32,Cell wall hydrolase ChiZ,100.0,161,1.72,0.24,0.11,"178, 156, 7, 11, 158, 12, 161, 18, 19, 22, 24, 163, 166, 28, 167, 168, 36, 172, 41, 176"
+Q6P5W5,Zinc transporter ZIP4,100.0,80,1.82,0.27,NA,"54, 60, 64, 68, 79, 80, 84, 85, 94, 97"
+P0C5H9,Mesencephalic astrocyte-derived neurotrophic factor,100.0,388,1.94,NA,NA,"390, 391, 394, 395, 396, 397, 386, 381, 382, 399, 387, 401, 384, 388, 403"
+P37377,Alpha-synuclein,99.29,117,1.99,0.4,0.97,"52, 105, 111, 69, 76, 117, 77, 81, 119, 86, 91, 92, 93, 130, 131, 132, 136, 137"
+P0C5H9,Mesencephalic astrocyte-derived neurotrophic factor,98.73,389,2.03,NA,NA,"380, 392, 393, 385, 398, 383, 400, 402, 389, 404"
+P37840,Alpha-synuclein,100.0,115,2.04,0.58,1.04,"53, 104, 106, 57, 61, 62, 63, 66, 110, 112, 71, 115, 116, 120, 125, 87, 102, 133, 135, 98"
+Q6P5W5,Zinc transporter ZIP4,88.46,70,2.22,0.13,NA,"55, 56, 58, 59, 67, 70, 72, 75, 78, 82, 179, 83, 101, 95, 96"
+Q49AH0,Cerebral dopamine neurotrophic factor,100.0,351,2.25,0.6,NA,"323, 328, 288, 331, 332, 289, 290, 299, 339, 342, 345, 349, 351, 359, 313, 363, 367, 291, 316, 321"
+Q51368,Protein TonB,100.0,453,2.8,0.73,NA,453
+Q49AH0,Cerebral dopamine neurotrophic factor,98.14,307,3.1,0.74,NA,"353, 307, 364, 371, 292"
+P60877,Synaptosomal-associated protein 25,98.06,443,3.8,0.26,NA,"431, 432, 435, 437, 442, 443, 448, 449, 450, 452"
+Q64K55,Aciniform spidroin 1 (Fragment),100.0,235,4.03,1.39,NA,"190, 193, 195, 188, 197, 200, 201, 202, 204, 184, 206, 207, 214, 217, 221, 223, 225, 185, 226, 228, 189, 231, 232, 187, 235"
+P37377,Alpha-synuclein,100.0,118,4.91,0.28,2.31,"103, 109, 65, 73, 74, 113, 114, 118, 123, 88, 89, 90"
+Q15046,Lysine--tRNA ligase,98.61,129,12.44,NA,NA,"1, 140, 142, 143, 144, 5, 107, 108, 13, 14, 15, 145, 21, 23, 25, 99, 27, 30, 31, 122, 37, 177, 128, 149, 150, 129, 151, 45, 134, 49"
+Q15046,Lysine--tRNA ligase,100.0,127,24.32,NA,NA,"138, 139, 141, 8, 9, 17, 146, 26, 147, 121, 124, 38, 148, 126, 39, 40, 127, 46, 48, 50"
+P17931,Galectin-3,100.0,469,886.6,0.67,NA,469
+A0A2R2JFW7,Arginase,100.0,NA,NA,NA,NA,"327, 329, 330, 333, 338, 340, 341, 344, 346, 347, 348, 350, 354, 356, 357, 361, 374"
+A0A4U5TV66,"Beta-1,4-galactosyltransferase 1",100.0,NA,NA,NA,NA,"485, 489"
+A0A8B4QCX4,DNA/RNA non-specific endonuclease,93.8,NA,NA,NA,NA,"467, 468"
+A0A143HPR9,Energy transducer TonB,85.7,NA,NA,NA,NA,"477, 490, 491"
+Q5RA68,Hydroxysteroid dehydrogenase-like protein 2,72.73,NA,NA,NA,NA,460
+Q42512-2,"Isoform 2 of Protein COLD-REGULATED 15A, chloroplastic",98.9,NA,NA,NA,NA,"525, 526, 527, 528"
+A0ABT4DFL3,Large-conductance mechanosensitive channel,88.2,NA,NA,NA,NA,"465, 466"
+A0A8T2DT21,NAD(P)-binding domain superfamily,99.6,NA,NA,NA,NA,"478, 479, 493, 480, 470, 471, 481, 492, 472, 473"
+O25899,Protein TonB,100.0,NA,NA,NA,NA,"461, 456, 462, 218, 458, 264"
+Q9ZJP4,Protein TonB,96.77,NA,NA,NA,NA,459
+O25899,Protein TonB,91.1,NA,NA,NA,NA,464
+O25899,Protein TonB,82.81,NA,NA,NA,NA,"262, 261"
+Q99109,Repellent protein 1,68.18,NA,NA,NA,NA,"285, 277, 284, 280, 281, 286, 278, 282, 283, 287, 279"
+P19837,Spidroin-1,91.18,NA,NA,NA,NA,"324, 293, 294, 325, 295, 326, 296, 297, 298, 334, 335, 336, 337, 300, 301, 343, 302, 303, 304, 352, 305, 306, 355, 308, 309, 310, 358, 311, 360, 312, 362, 365, 366, 368, 369, 370, 372, 314, 315, 373, 375, 317, 376, 318, 319, 320, 377, 378, 379, 322"
+P18475,Tyrosine-protein kinase receptor torso,71.43,NA,NA,NA,NA,"476, 265, 266, 267, 268"
+A0A5N5TBZ4,Uncharacterized protein (Fragment),85.2,NA,NA,NA,NA,463
+Q9HU57,tRNA (cytidine(34)-2'-O)-methyltransferase,100.0,NA,NA,NA,NA,457
+A0KEQ6,tRNA (cytidine(34)-2'-O)-methyltransferase,78.15,NA,NA,NA,NA,454
+P0AGJ7,tRNA (cytidine(34)-2'-O)-methyltransferase,77.33,NA,NA,NA,NA,455
