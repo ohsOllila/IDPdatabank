@@ -154,15 +154,13 @@ Outputs under `IDPs/outputs/databank_quality/`:
   bandwidth) and KL divergence in both directions plus Jensen-Shannon, all in
   nats. Two experimental routes are compared against the same traces:
   - P(r)-moment posterior from saxs_gp_rg_samples.csv (Rg^2 = M2/(2M0)), shown
-    as the blue posterior fill and the red line. M2 is dominated by the far
-    tail r > ~100 A of the unconstrained P(r), so for alpha-synuclein it
-    overstates the size (SASDQJ7/K7: 5.17/4.69 nm vs ~4.5/4.4 nm below).
-  - Posterior-predictive Guinier route (`guinier_uq.py`): sample the GP's
-    low-q curve (q <= --guinier-q-max, default 0.12) over the hyperparameter
-    posterior, fit I(q) = A exp(-Rg^2 q^2/3) + B to every curve sample, and
-    take the Rg distribution of all curve fits (magenta line; cached per
-    experiment as saxs_gp_guinier_draws.npz). This is the experimental Rg to
-    use; the moment route is kept for context.
+    as the blue posterior fill.
+  - Guinier histogram: subtract each GP draw's background and fit amplitude
+    and Rg with zero offset. Use the median moment Rg as a reference to target
+    q_max Rg = 0.5. Extend only to the fourth point when needed, with a hard
+    cap of 1.3 or a tighter user-supplied q cap. If four points are unavailable
+    within the cap, report Guinier as unavailable. The figure and CSV report
+    the actual window used.
   Run `IDPs/.venv/bin/python IDPs/run_rg_kl.py` (options: `--guinier-q-max`,
   `--guinier-curve-samples`, `--burn-in-ps`, `--max-draws/--max-frames`,
   `--no-plots`); writes `outputs/rg_kl/rg_kl_scores.csv` (moment columns,
@@ -203,3 +201,10 @@ MPLCONFIGDIR=IDPs/.mplconfig IDPs/.venv/bin/python \
 
 A fit is flagged unless two chains give split R-hat below 1.01, effective sample
 size above 100 for every parameter, and zero divergences.
+
+Run `IDPs/.venv/bin/python IDPs/run_sphere_rg.py` from `Scratch/GP/SASGP`
+to benchmark both Rg estimators against a uniform 4 nm sphere. The script uses
+the cached SASDQK7 q grid and seeded Gaussian noise (SD 0.004 in normalized
+intensity). Results go to `outputs/rg_kl/sphere/`, including exact curves, the
+GP fit, and a summary of posterior error and 95% interval coverage. The Guinier
+window uses the known sphere radius of gyration to set q_max Rg = 1.3.

@@ -37,9 +37,7 @@ for entry in (str(HERE), str(ROOT_DEFAULT / "src")):
     if entry not in sys.path:
         sys.path.insert(0, entry)
 
-from run_gp_quality import linked_simulations, safe_name  # noqa: E402
-
-from guinier_uq import posterior_guinier_draws  # noqa: E402
+from guinier_uq import fixed_zero_guinier, lowq_curve_samples  # noqa: E402
 from rg_kl import (  # noqa: E402
     densify_pair,
     js_divergence,
@@ -47,6 +45,7 @@ from rg_kl import (  # noqa: E402
     read_gyrate_xvg,
     rg_kl_comparison,
 )
+from run_gp_quality import linked_simulations, safe_name  # noqa: E402
 
 FIELDS = [
     "experiment",
@@ -71,20 +70,19 @@ FIELDS = [
     "guinier_rg_p025_nm",
     "guinier_rg_p975_nm",
     "gui_js_divergence",
+    "guinier_q_max_per_A",
+    "guinier_cutoff_q_rg",
+    "guinier_q_points",
 ]
 
 
-def plot_experiment(experiment_id, exp_draws, reported_rg, guinier_rg, pairs, output_file):
-    """pairs: list of (label, js_score, (grid, density_exp, density_sim)).
-
-    reported_rg: (median_nm, lower_95, upper_95) moment-based Rg from the GP fit
-    report, or None. guinier_rg: same for the Guinier-based Rg estimate, or None.
-    """
+def plot_experiment(experiment_id, exp_draws, guinier_rg, pairs, output_file, gui_draws, cutoff_label):
+    """pairs: list of (label, js_score, (grid, density_exp, density_sim))."""
     import matplotlib
 
     matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     import matplotlib.cm as cm
+    import matplotlib.pyplot as plt
     from matplotlib.colors import Normalize
 
     order = np.argsort([score for _, score, _ in pairs])
@@ -98,24 +96,45 @@ def plot_experiment(experiment_id, exp_draws, reported_rg, guinier_rg, pairs, ou
 
     fig, ax = plt.subplots(figsize=(8, 5), constrained_layout=True)
     exp_grid, exp_density, _ = pairs[0][2]
-    ax.fill_between(exp_grid, exp_density, alpha=0.3, color="C0", label=f"GP Rg posterior (n={len(exp_draws)})")
+    moment_label = f"GP moment posterior ({np.median(exp_draws):.2f} nm)"
+    ax.fill_between(exp_grid, exp_density, alpha=0.3, color="C0", label=moment_label)
     ax.plot(exp_grid, exp_density, color="C0", lw=1.5)
     for _, score, (sim_grid, _, sim_density) in pairs:
         ax.plot(sim_grid, sim_density, lw=1.0, alpha=0.8, color=colormap(norm(score)))
-    ax.set(xlabel=r"Radius of gyration (nm)", ylabel=r"Probability density (nm$^{-1}$)",
-           title=f"{experiment_id}: GP Rg posterior vs {len(pairs)} simulation trajectories")
-    if reported_rg is not None:
-        median, lower, upper = reported_rg
-        ax.axvspan(lower, upper, color="C1", alpha=0.15, label="P(r) moment Rg 95% interval")
-        ax.axvline(median, color="C1", lw=1.5, label=f"P(r) moment Rg {median:.2f} nm")
+    ax.set(
+        xlabel=r"Radius of gyration (nm)",
+        ylabel=r"Probability density (nm$^{-1}$)",
+        title=f"{experiment_id}: GP Rg posterior vs {len(pairs)} simulation trajectories",
+    )
     if guinier_rg is not None:
         median, lower, upper = guinier_rg
-        ax.axvspan(lower, upper, color="C5", alpha=0.18, label="Guinier Rg 95% interval")
-        ax.axvline(median, color="C5", lw=1.5, ls="--", label=f"Guinier Rg {median:.2f} nm")
+        ax.axvspan(
+            lower,
+            upper,
+            color="C5",
+            alpha=0.18,
+        )
+        ax.axvline(
+            median,
+            color="C5",
+            lw=1.5,
+            ls="--",
+        )
+    if gui_draws is not None:
+        ax.hist(
+            gui_draws,
+            bins=30,
+            density=True,
+            histtype="step",
+            color="C5",
+            label=f"Guinier histogram ({np.median(gui_draws):.2f} nm)",
+        )
+    ax.text(0.02, 0.02, cutoff_label, transform=ax.transAxes, fontsize=8)
     ax.legend(frameon=False, fontsize=8)
     ax.grid(alpha=0.2)
-    fig.colorbar(cm.ScalarMappable(norm=norm, cmap=colormap), ax=ax,
-                 label="Jensen-Shannon divergence (nats, lower = closer)")
+    fig.colorbar(
+        cm.ScalarMappable(norm=norm, cmap=colormap), ax=ax, label="Jensen-Shannon divergence (nats, lower = closer)"
+    )
     fig.savefig(output_file, dpi=180)
     plt.close(fig)
 
@@ -128,7 +147,7 @@ def main():
     parser.add_argument("--grid-points", type=int, default=501)
     parser.add_argument("--max-draws", type=int, default=50000, help="Cap on GP draws per density")
     parser.add_argument("--max-frames", type=int, default=50000, help="Cap on trajectory frames per density")
-    parser.add_argument("--guinier-q-max", type=float, default=0.12, help="Low-q window for the Guinier Rg route")
+    parser.add_argument("--guinier-q-max", type=float, help="Optional additional cutoff cap in inverse Å")
     parser.add_argument(
         "--guinier-curve-samples",
         type=int,
@@ -162,24 +181,38 @@ def main():
             continue
         exp_draws = load_gp_rg_samples(str(fit_dir))
         print(f"{experiment_id}: {len(exp_draws)} GP Rg draws", flush=True)
-        gui_draws, gui_info = None, None
-        try:
-            gui_draws, gui_info = posterior_guinier_draws(
-                str(fit_dir),
-                q_max=args.guinier_q_max,
-                subsample=max(4, args.guinier_curve_samples // 2),
-                per_draw=2,
-                seed=args.seed,
-            )
-            gui_q = np.quantile(gui_draws, [0.025, 0.5, 0.975])
-            print(
-                f"{experiment_id}: Guinier Rg {gui_q[1]:.2f} [{gui_q[0]:.2f},{gui_q[2]:.2f}] nm"
-                f" (q <= {args.guinier_q_max}, {gui_info['n_curve_samples']} curve samples,"
-                f" valid {gui_info['valid_fraction']:.0%})",
-                flush=True,
-            )
-        except Exception as error:
-            print(f"{experiment_id}: Guinier Rg unavailable: {error}", flush=True)
+        gui_draws = None
+        reference = float(np.median(exp_draws))
+        data = np.genfromtxt(fit_dir / "saxs_gp_intensity.csv", delimiter=",", names=True)
+        q = data["q_per_A"]
+        cap = min(1.3 / (10 * reference), args.guinier_q_max or np.inf)
+        q_max = float(max(0.5 / (10 * reference), q[3]))
+        q_use = q[q <= min(q_max, cap)]
+        cutoff_label = "Guinier unavailable: fewer than 4 points within the cutoff cap"
+        cutoff = float(q_use[-1] * 10 * reference) if len(q_use) else np.nan
+        if q_max <= cap:
+            with (
+                np.load(fit_dir / "saxs_gp_covariance.npz") as cov,
+                np.load(fit_dir / "saxs_gp_hyperparameters.npz") as hyper,
+            ):
+                curves, window = lowq_curve_samples(
+                    cov["r_A"],
+                    q,
+                    data["noisy_I"],
+                    hyper["chain"],
+                    q_max,
+                    subsample=max(4, args.guinier_curve_samples // 2),
+                    seed=args.seed,
+                    subtract_background=True,
+                )
+            estimates = np.array([fixed_zero_guinier(curve, q[window], reference) for curve in curves])
+            valid = estimates[np.isfinite(estimates)]
+            if len(valid) >= 20:
+                gui_draws = valid
+                cutoff_label = f"actual qRg={cutoff:.2f}, {len(window)} points"
+            else:
+                cutoff_label = "Guinier unavailable: fewer than 20 valid fits"
+        print(f"{experiment_id}: {cutoff_label}", flush=True)
         sims = [(experiment, metadata, saxs) for experiment, metadata, saxs in links if experiment == experiment_id]
         pair_rows = []
         for _, metadata, saxs_path in sims:
@@ -206,8 +239,12 @@ def main():
                 continue
             if gui_draws is not None and len(gui_draws) >= 20:
                 gui_grid, gui_density, sim_density, _, _ = densify_pair(
-                    gui_draws, trace, grid_points=args.grid_points, max_draws=max(2000, len(gui_draws) // 4),
-                    max_frames=args.max_frames, seed=args.seed,
+                    gui_draws,
+                    trace,
+                    grid_points=args.grid_points,
+                    max_draws=max(2000, len(gui_draws) // 4),
+                    max_frames=args.max_frames,
+                    seed=args.seed,
                 )
                 metrics["gui_js_divergence"] = js_divergence(sim_density, gui_density, gui_grid)
             else:
@@ -215,7 +252,11 @@ def main():
             pair_rows.append((label, metadata, str(saxs_path.parent.relative_to(args.root)), metrics))
         if not pair_rows:
             continue
-        gui_stats = [float(v) for v in np.quantile(gui_draws, [0.025, 0.5, 0.975])] if gui_draws is not None else [float("nan")] * 3
+        gui_stats = (
+            [float(v) for v in np.quantile(gui_draws, [0.025, 0.5, 0.975])]
+            if gui_draws is not None
+            else [float("nan")] * 3
+        )
         rows.extend(
             {
                 "experiment": experiment_id,
@@ -223,6 +264,9 @@ def main():
                 "simulation_id": metadata.get("ID"),
                 "simulation_path": sim_path,
                 **{key: value for key, value in metrics.items() if key != "densities"},
+                "guinier_q_max_per_A": q_use[-1] if gui_draws is not None else np.nan,
+                "guinier_cutoff_q_rg": cutoff if gui_draws is not None else np.nan,
+                "guinier_q_points": len(q_use),
                 "guinier_rg_median_nm": gui_stats[1],
                 "guinier_rg_p025_nm": gui_stats[0],
                 "guinier_rg_p975_nm": gui_stats[2],
@@ -230,24 +274,15 @@ def main():
             for _, metadata, sim_path, metrics in pair_rows
         )
         if not args.no_plots:
-            reported_rg = None
-            report_file = fit_dir / "saxs_gp_fit.json"
-            if report_file.exists():
-                import json
-
-                with report_file.open() as handle:
-                    rotation = json.load(handle).get("radius_of_gyration", {})
-                if rotation.get("median_nm") is not None and rotation.get("interval_95_nm"):
-                    lower, upper = rotation["interval_95_nm"]
-                    reported_rg = (float(rotation["median_nm"]), float(lower), float(upper))
             guinier_rg = (gui_stats[1], gui_stats[0], gui_stats[2]) if gui_draws is not None else None
             plot_experiment(
                 experiment_id,
                 exp_draws,
-                reported_rg,
                 guinier_rg,
                 [(label, metrics["js_divergence"], metrics["densities"]) for label, _, _, metrics in pair_rows],
                 args.scores_dir / f"rg_kl_{safe_name(experiment_id)}.png",
+                gui_draws,
+                cutoff_label,
             )
         print(f"{experiment_id}: compared {len(pair_rows)} simulations", flush=True)
 

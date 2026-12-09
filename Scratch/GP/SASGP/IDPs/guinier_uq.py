@@ -57,7 +57,7 @@ def guinier_fit(q, mean, cov, q_max, max_points=25):
 
     def residual(p):
         A, B, rg2_A2 = p
-        model = A * np.exp(-rg2_A2 * qw ** 2 / 3.0) + B
+        model = A * np.exp(-rg2_A2 * qw**2 / 3.0) + B
         try:
             return linalg.solve_triangular(L, y - model, lower=True)
         except Exception:
@@ -81,7 +81,7 @@ def guinier_fit(q, mean, cov, q_max, max_points=25):
             )
         except Exception:
             continue
-        if fit.cost < best_cost:
+        if fit.success and fit.cost < best_cost:
             best_cost, best = fit.cost, fit
     if best is None or not np.isfinite(best.x).all():
         raise ValueError("Guinier fit failed to converge")
@@ -100,7 +100,7 @@ def guinier_fit(q, mean, cov, q_max, max_points=25):
     rg_sd = np.sqrt(max(rg2_var, 0.0)) / (2.0 * np.sqrt(rg2_A2)) / 10.0
     z = stats.norm.ppf(0.975)
     n = len(index)
-    chi2_red = float(best.cost / n)
+    chi2_red = float(2 * best.cost / (n - 3))
     return {
         "Rg_nm": float(rg),
         "Rg_sd_nm": float(rg_sd),
@@ -124,7 +124,7 @@ def _sinc_operator(q, r):
     return np.sinc(np.outer(q, r) / np.pi) * weights[None, :]
 
 
-def lowq_curve_samples(r, q, y, chain, q_max, per_draw=2, subsample=400, seed=0):
+def lowq_curve_samples(r, q, y, chain, q_max, per_draw=2, subsample=400, seed=0, *, subtract_background=False):
     """Posterior-predictive intensity curves in the low-q window.
 
     chain: (N, 6) physical hyperparameter draws [amplitude a.u./A, ell A, r0 A,
@@ -179,7 +179,9 @@ def lowq_curve_samples(r, q, y, chain, q_max, per_draw=2, subsample=400, seed=0)
             L = linalg.cholesky(S + eye_q[: len(window), : len(window)] * jitter, lower=True)
         except linalg.LinAlgError:
             continue
-        mean_curve = H_win @ mean_r + background
+        mean_curve = H_win @ mean_r
+        if not subtract_background:
+            mean_curve += background
         unit = rng.standard_normal((per_draw, len(window)))
         curves.append(mean_curve[None, :] + unit @ L.T)
     if not curves:
@@ -200,16 +202,31 @@ def fast_guinier(curve, q_window, p0):
     fit = least_squares(
         residual,
         x0=[A0, B0, rg2_A2],
-        bounds=([0.0, -0.5 * float(np.max(curve)) if float(np.max(curve)) > 0 else -np.inf, 1e-3],
-                [np.inf, float(np.max(curve)) if np.max(curve) > 0 else np.inf, 4e4]),
+        bounds=(
+            [0.0, -0.5 * float(np.max(curve)) if float(np.max(curve)) > 0 else -np.inf, 1e-3],
+            [np.inf, float(np.max(curve)) if np.max(curve) > 0 else np.inf, 4e4],
+        ),
         method="trf",
         x_scale="jac",
         max_nfev=50,
     )
     rg2 = fit.x[2]
-    if not np.isfinite(rg2) or rg2 <= 5.0:  # Rg below 0.7 nm is unphysical here
+    if not fit.success or not np.isfinite(rg2) or rg2 <= 5.0:  # Rg below 0.7 nm is unphysical here
         return np.nan
     return float(np.sqrt(rg2) / 10.0)
+
+
+def fixed_zero_guinier(curve, q, reference_rg_nm):
+    """Fit the Guinier amplitude and radius after background subtraction."""
+    q2 = q**2 / 3
+
+    def residual(parameter):
+        shape = np.exp(-parameter[0] * q2)
+        amplitude = max(0, curve @ shape / (shape @ shape))
+        return amplitude * shape - curve
+
+    fit = least_squares(residual, [(10 * reference_rg_nm) ** 2], bounds=(0, 4e4))
+    return np.sqrt(fit.x[0]) / 10 if fit.success and not np.any(fit.active_mask) else np.nan
 
 
 def posterior_guinier_draws(fit_dir, q_max=0.12, subsample=400, per_draw=2, seed=0, use_cache=True):
@@ -264,7 +281,9 @@ def posterior_guinier_draws(fit_dir, q_max=0.12, subsample=400, per_draw=2, seed
         "seed": int(seed),
         "method": "Posterior-predictive low-q curve samples from the sinc-transform GP; per-curve Guinier fit",
     }
-    np.savez_compressed(cache_path, rg_nm=np.sort(rg[valid]), valid=valid, q_max=np.array(q_max), info=np.array(json.dumps(info)))
+    np.savez_compressed(
+        cache_path, rg_nm=np.sort(rg[valid]), valid=valid, q_max=np.array(q_max), info=np.array(json.dumps(info))
+    )
     return np.sort(rg[valid]), info
 
 
@@ -282,9 +301,7 @@ def guinier_draws(q, mean, cov, q_max, n_samples=10000, seed=0, **kwargs):
         draws = np.full(n_samples, result["Rg_nm"])
         return draws, result
     cov_p = (cov_p + cov_p.T) / 2 + np.eye(3) * 1e-12
-    samples = np.random.default_rng(seed).multivariate_normal(
-        result["param_mean"], cov_p, size=n_samples
-    )
+    samples = np.random.default_rng(seed).multivariate_normal(result["param_mean"], cov_p, size=n_samples)
     rg2 = np.clip(samples[:, 2], 1e-3, None)
     draws = np.sqrt(rg2 / 100.0)
     return draws, result
