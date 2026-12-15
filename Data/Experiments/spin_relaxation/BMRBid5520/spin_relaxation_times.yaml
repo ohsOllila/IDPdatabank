@@ -1,0 +1,1581 @@
+10ASN:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.363
+        T2:
+            error: 0.013
+            value: 0.191
+        hetNOE:
+            error: 0.041
+            value: 0.58
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.416
+        T2:
+            error: 0.012
+            value: 0.183
+        hetNOE:
+            error: 0.047
+            value: 0.67
+    750.0:
+        T1:
+            error: 0.036
+            value: 0.515
+        T2:
+            error: 0.01
+            value: 0.153
+        hetNOE:
+            error: 0.051
+            value: 0.74
+10GLU:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.374
+        T2:
+            error: 0.009
+            value: 0.139
+        hetNOE:
+            error: 0.047
+            value: 0.68
+    600.0:
+        T1:
+            error: 0.031
+            value: 0.456
+        T2:
+            error: 0.013
+            value: 0.192
+        hetNOE:
+            error: 0.046
+            value: 0.66
+    750.0:
+        T1:
+            error: 0.038
+            value: 0.549
+        T2:
+            error: 0.011
+            value: 0.161
+        hetNOE:
+            error: 0.055
+            value: 0.79
+11LYS:
+    500.0:
+        T1:
+            error: 0.024
+            value: 0.355
+        T2:
+            error: 0.013
+            value: 0.199
+        hetNOE:
+            error: 0.042
+            value: 0.6
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.442
+        T2:
+            error: 0.013
+            value: 0.186
+        hetNOE:
+            error: 0.053
+            value: 0.76
+    750.0:
+        T1:
+            error: 0.036
+            value: 0.526
+        T2:
+            error: 0.01
+            value: 0.146
+        hetNOE:
+            error: 0.055
+            value: 0.78
+11TYR:
+    500.0:
+        T1:
+            error: 0.028
+            value: 0.409
+        T2:
+            error: 0.012
+            value: 0.183
+        hetNOE:
+            error: 0.045
+            value: 0.64
+    600.0:
+        T1:
+            error: 0.035
+            value: 0.507
+        T2:
+            error: 0.013
+            value: 0.188
+        hetNOE:
+            error: 0.044
+            value: 0.64
+    750.0:
+        T1:
+            error: 0.042
+            value: 0.609
+        T2:
+            error: 0.009
+            value: 0.131
+        hetNOE:
+            error: 0.053
+            value: 0.76
+12THR:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.375
+        T2:
+            error: 0.014
+            value: 0.206
+        hetNOE:
+            error: 0.042
+            value: 0.6
+    600.0:
+        T1:
+            error: 0.032
+            value: 0.465
+        T2:
+            error: 0.014
+            value: 0.205
+        hetNOE:
+            error: 0.051
+            value: 0.73
+    750.0:
+        T1:
+            error: 0.038
+            value: 0.549
+        T2:
+            error: 0.011
+            value: 0.157
+        hetNOE:
+            error: 0.059
+            value: 0.85
+13LYS:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.378
+        T2:
+            error: 0.014
+            value: 0.207
+        hetNOE:
+            error: 0.039
+            value: 0.57
+    600.0:
+        T1:
+            error: 0.032
+            value: 0.469
+        T2:
+            error: 0.014
+            value: 0.211
+        hetNOE:
+            error: 0.043
+            value: 0.62
+    750.0:
+        T1:
+            error: 0.039
+            value: 0.571
+        T2:
+            error: 0.012
+            value: 0.152
+        hetNOE:
+            error: 0.057
+            value: 0.82
+13TYR:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.362
+        T2:
+            error: 0.014
+            value: 0.202
+        hetNOE:
+            error: 0.041
+            value: 0.59
+    600.0:
+        T1:
+            error: 0.031
+            value: 0.448
+        T2:
+            error: 0.013
+            value: 0.194
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    750.0:
+        T1:
+            error: 0.039
+            value: 0.568
+        T2:
+            error: 0.01
+            value: 0.154
+        hetNOE:
+            error: 0.057
+            value: 0.81
+14GLY:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.373
+        T2:
+            error: 0.013
+            value: 0.189
+        hetNOE:
+            error: 0.046
+            value: 0.66
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.434
+        T2:
+            error: 0.014
+            value: 0.209
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    750.0:
+        T1:
+            error: 0.038
+            value: 0.546
+        T2:
+            error: 0.012
+            value: 0.184
+        hetNOE:
+            error: 0.054
+            value: 0.78
+15ALA:
+    500.0:
+        T1:
+            error: 0.03
+            value: 0.431
+        T2:
+            error: 0.016
+            value: 0.16
+        hetNOE:
+            error: 0.058
+            value: 0.55
+    600.0:
+        T1:
+            error: 0.036
+            value: 0.518
+        T2:
+            error: 0.008
+            value: 0.122
+        hetNOE:
+            error: 0.037
+            value: 0.53
+    750.0:
+        T1:
+            error: 0.043
+            value: 0.625
+        T2:
+            error: 0.005
+            value: 0.076
+        hetNOE:
+            error: 0.051
+            value: 0.73
+15ASN:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.378
+        T2:
+            error: 0.013
+            value: 0.193
+        hetNOE:
+            error: 0.036
+            value: 0.51
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.421
+        T2:
+            error: 0.013
+            value: 0.195
+        hetNOE:
+            error: 0.046
+            value: 0.65
+    750.0:
+        T1:
+            error: 0.034
+            value: 0.492
+        T2:
+            error: 0.012
+            value: 0.183
+        hetNOE:
+            error: 0.058
+            value: 0.83
+16CYS:
+    500.0:
+        T1:
+            error: 0.027
+            value: 0.396
+        T2:
+            error: 0.04
+            value: 0.337
+        hetNOE:
+            error: 0.038
+            value: 0.55
+    600.0:
+        T1:
+            error: 0.038
+            value: 0.546
+        T2:
+            error: 0.017
+            value: 0.248
+        hetNOE:
+            error: 0.042
+            value: 0.6
+    750.0:
+        T1:
+            error: 0.051
+            value: 0.671
+        T2:
+            error: 0.014
+            value: 0.213
+        hetNOE:
+            error: 0.053
+            value: 0.75
+16LYS:
+    500.0:
+        T1:
+            error: 0.024
+            value: 0.354
+        T2:
+            error: 0.012
+            value: 0.174
+        hetNOE:
+            error: 0.047
+            value: 0.67
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.42
+        T2:
+            error: 0.013
+            value: 0.189
+        hetNOE:
+            error: 0.048
+            value: 0.68
+    750.0:
+        T1:
+            error: 0.038
+            value: 0.515
+        T2:
+            error: 0.012
+            value: 0.172
+        hetNOE:
+            error: 0.049
+            value: 0.7
+17CYS:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.378
+        T2:
+            error: 0.013
+            value: 0.194
+        hetNOE:
+            error: 0.039
+            value: 0.55
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.442
+        T2:
+            error: 0.015
+            value: 0.219
+        hetNOE:
+            error: 0.042
+            value: 0.6
+    750.0:
+        T1:
+            error: 0.036
+            value: 0.529
+        T2:
+            error: 0.015
+            value: 0.151
+        hetNOE:
+            error: 0.06
+            value: 0.85
+17THR:
+    500.0:
+        T1:
+            error: 0.038
+            value: 0.48
+        T2:
+            error: 0.024
+            value: 0.25
+        hetNOE:
+            error: 0.012
+            value: 0.18
+    600.0:
+        T1:
+            error: 0.042
+            value: 0.606
+        T2:
+            error: 0.021
+            value: 0.31
+        hetNOE:
+            error: 0.027
+            value: 0.38
+    750.0:
+        T1:
+            error: 0.047
+            value: 0.68
+        T2:
+            error: 0.017
+            value: 0.248
+        hetNOE:
+            error: 0.038
+            value: 0.54
+18ASN:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.362
+        T2:
+            error: 0.013
+            value: 0.185
+        hetNOE:
+            error: 0.048
+            value: 0.69
+    600.0:
+        T1:
+            error: 0.028
+            value: 0.406
+        T2:
+            error: 0.014
+            value: 0.205
+        hetNOE:
+            error: 0.053
+            value: 0.75
+    750.0:
+        T1:
+            error: 0.046
+            value: 0.51
+        T2:
+            error: 0.011
+            value: 0.16
+        hetNOE:
+            error: 0.058
+            value: 0.84
+18LEU:
+    500.0:
+        T1:
+            error: 0.051
+            value: 0.591
+        T2:
+            error: 0.05
+            value: 0.431
+        hetNOE:
+            error: 0.27
+            value: -0.0
+    600.0:
+        T1:
+            error: 0.05
+            value: 0.724
+        T2:
+            error: 0.034
+            value: 0.497
+        hetNOE:
+            error: 0.37
+            value: -0.0
+    750.0:
+        T1:
+            error: 0.057
+            value: 0.8
+        T2:
+            error: 0.024
+            value: 0.343
+        hetNOE:
+            error: 0.043
+            value: 0.01
+19PHE:
+    500.0:
+        T1:
+            error: 0.024
+            value: 0.353
+        T2:
+            error: 0.012
+            value: 0.182
+        hetNOE:
+            error: 0.04
+            value: 0.57
+    600.0:
+        T1:
+            error: 0.028
+            value: 0.409
+        T2:
+            error: 0.012
+            value: 0.174
+        hetNOE:
+            error: 0.055
+            value: 0.79
+    750.0:
+        T1:
+            error: 0.036
+            value: 0.518
+        T2:
+            error: 0.01
+            value: 0.145
+        hetNOE:
+            error: 0.058
+            value: 0.83
+20CYS:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.359
+        T2:
+            error: 0.012
+            value: 0.179
+        hetNOE:
+            error: 0.04
+            value: 0.58
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.418
+        T2:
+            error: 0.014
+            value: 0.207
+        hetNOE:
+            error: 0.05
+            value: 0.72
+    750.0:
+        T1:
+            error: 0.043
+            value: 0.52
+        T2:
+            error: 0.011
+            value: 0.162
+        hetNOE:
+            error: 0.058
+            value: 0.83
+21ASN:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.358
+        T2:
+            error: 0.013
+            value: 0.199
+        hetNOE:
+            error: 0.045
+            value: 0.64
+    600.0:
+        T1:
+            error: 0.028
+            value: 0.406
+        T2:
+            error: 0.012
+            value: 0.181
+        hetNOE:
+            error: 0.055
+            value: 0.79
+    750.0:
+        T1:
+            error: 0.034
+            value: 0.492
+        T2:
+            error: 0.011
+            value: 0.169
+        hetNOE:
+            error: 0.053
+            value: 0.76
+22ALA:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.369
+        T2:
+            error: 0.013
+            value: 0.198
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.416
+        T2:
+            error: 0.012
+            value: 0.174
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    750.0:
+        T1:
+            error: 0.046
+            value: 0.51
+        T2:
+            error: 0.012
+            value: 0.174
+        hetNOE:
+            error: 0.056
+            value: 0.8
+23VAL:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.369
+        T2:
+            error: 0.013
+            value: 0.19
+        hetNOE:
+            error: 0.048
+            value: 0.69
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.416
+        T2:
+            error: 0.013
+            value: 0.193
+        hetNOE:
+            error: 0.05
+            value: 0.72
+    750.0:
+        T1:
+            error: 0.045
+            value: 0.526
+        T2:
+            error: 0.011
+            value: 0.167
+        hetNOE:
+            error: 0.061
+            value: 0.87
+24VAL:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.371
+        T2:
+            error: 0.013
+            value: 0.179
+        hetNOE:
+            error: 0.044
+            value: 0.63
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.421
+        T2:
+            error: 0.011
+            value: 0.157
+        hetNOE:
+            error: 0.046
+            value: 0.66
+    750.0:
+        T1:
+            error: 0.036
+            value: 0.515
+        T2:
+            error: 0.008
+            value: 0.123
+        hetNOE:
+            error: 0.06
+            value: 0.86
+25GLU:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.378
+        T2:
+            error: 0.013
+            value: 0.196
+        hetNOE:
+            error: 0.038
+            value: 0.54
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.436
+        T2:
+            error: 0.013
+            value: 0.189
+        hetNOE:
+            error: 0.046
+            value: 0.66
+    750.0:
+        T1:
+            error: 0.036
+            value: 0.518
+        T2:
+            error: 0.012
+            value: 0.152
+        hetNOE:
+            error: 0.06
+            value: 0.85
+26SER:
+    500.0:
+        T1:
+            error: 0.027
+            value: 0.392
+        T2:
+            error: 0.014
+            value: 0.203
+        hetNOE:
+            error: 0.04
+            value: 0.57
+    600.0:
+        T1:
+            error: 0.032
+            value: 0.458
+        T2:
+            error: 0.014
+            value: 0.201
+        hetNOE:
+            error: 0.05
+            value: 0.71
+    750.0:
+        T1:
+            error: 0.049
+            value: 0.549
+        T2:
+            error: 0.01
+            value: 0.156
+        hetNOE:
+            error: 0.054
+            value: 0.78
+27ASN:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.364
+        T2:
+            error: 0.013
+            value: 0.193
+        hetNOE:
+            error: 0.047
+            value: 0.68
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.432
+        T2:
+            error: 0.014
+            value: 0.202
+        hetNOE:
+            error: 0.051
+            value: 0.73
+    750.0:
+        T1:
+            error: 0.038
+            value: 0.523
+        T2:
+            error: 0.01
+            value: 0.151
+        hetNOE:
+            error: 0.053
+            value: 0.76
+28GLY:
+    500.0:
+        T1:
+            error: 0.029
+            value: 0.416
+        T2:
+            error: 0.014
+            value: 0.207
+        hetNOE:
+            error: 0.039
+            value: 0.56
+    600.0:
+        T1:
+            error: 0.034
+            value: 0.492
+        T2:
+            error: 0.015
+            value: 0.217
+        hetNOE:
+            error: 0.043
+            value: 0.62
+    750.0:
+        T1:
+            error: 0.05
+            value: 0.588
+        T2:
+            error: 0.011
+            value: 0.166
+        hetNOE:
+            error: 0.05
+            value: 0.71
+29THR:
+    500.0:
+        T1:
+            error: 0.029
+            value: 0.418
+        T2:
+            error: 0.014
+            value: 0.212
+        hetNOE:
+            error: 0.047
+            value: 0.68
+    600.0:
+        T1:
+            error: 0.033
+            value: 0.48
+        T2:
+            error: 0.014
+            value: 0.211
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    750.0:
+        T1:
+            error: 0.04
+            value: 0.578
+        T2:
+            error: 0.009
+            value: 0.139
+        hetNOE:
+            error: 0.05
+            value: 0.71
+2ALA:
+    500.0:
+        T1:
+            error: 0.077
+            value: 1.111
+        T2:
+            error: 0.029
+            value: 0.398
+        hetNOE:
+            error: 0.1
+            value: -3.4
+    600.0:
+        T1:
+            error: 0.084
+            value: 1.204
+        T2:
+            error: 0.057
+            value: 0.826
+        hetNOE:
+            error: 0.04
+            value: -1.5
+    750.0:
+        T1:
+            error: 0.123
+            value: 1.25
+        T2:
+            error: 0.094
+            value: 0.578
+        hetNOE:
+            error: 0.03
+            value: -1.1
+2TYR:
+    500.0:
+        T1:
+            error: 0.035
+            value: 0.416
+        T2:
+            error: 0.032
+            value: 0.224
+        hetNOE:
+            error: 0.044
+            value: 0.63
+    600.0:
+        T1:
+            error: 0.04
+            value: 0.581
+        T2:
+            error: 0.03
+            value: 0.301
+        hetNOE:
+            error: 0.028
+            value: 0.26
+    750.0:
+        T1:
+            error: 0.056
+            value: 0.675
+        T2:
+            error: 0.018
+            value: 0.2
+        hetNOE:
+            error: 0.045
+            value: 0.51
+30LEU:
+    500.0:
+        T1:
+            error: 0.028
+            value: 0.409
+        T2:
+            error: 0.014
+            value: 0.2
+        hetNOE:
+            error: 0.046
+            value: 0.66
+    600.0:
+        T1:
+            error: 0.033
+            value: 0.48
+        T2:
+            error: 0.013
+            value: 0.199
+        hetNOE:
+            error: 0.047
+            value: 0.68
+    750.0:
+        T1:
+            error: 0.058
+            value: 0.552
+        T2:
+            error: 0.01
+            value: 0.156
+        hetNOE:
+            error: 0.059
+            value: 0.84
+31THR:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.374
+        T2:
+            error: 0.013
+            value: 0.191
+        hetNOE:
+            error: 0.047
+            value: 0.68
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.434
+        T2:
+            error: 0.014
+            value: 0.2
+        hetNOE:
+            error: 0.053
+            value: 0.76
+    750.0:
+        T1:
+            error: 0.035
+            value: 0.505
+        T2:
+            error: 0.009
+            value: 0.141
+        hetNOE:
+            error: 0.057
+            value: 0.81
+32LEU:
+    500.0:
+        T1:
+            error: 0.027
+            value: 0.389
+        T2:
+            error: 0.014
+            value: 0.2
+        hetNOE:
+            error: 0.043
+            value: 0.61
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.442
+        T2:
+            error: 0.014
+            value: 0.202
+        hetNOE:
+            error: 0.047
+            value: 0.67
+    750.0:
+        T1:
+            error: 0.038
+            value: 0.543
+        T2:
+            error: 0.011
+            value: 0.171
+        hetNOE:
+            error: 0.055
+            value: 0.79
+33SER:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.371
+        T2:
+            error: 0.013
+            value: 0.187
+        hetNOE:
+            error: 0.046
+            value: 0.66
+    600.0:
+        T1:
+            error: 0.031
+            value: 0.446
+        T2:
+            error: 0.012
+            value: 0.178
+        hetNOE:
+            error: 0.047
+            value: 0.67
+    750.0:
+        T1:
+            error: 0.046
+            value: 0.529
+        T2:
+            error: 0.017
+            value: 0.152
+        hetNOE:
+            error: 0.052
+            value: 0.74
+34HIS:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.383
+        T2:
+            error: 0.012
+            value: 0.181
+        hetNOE:
+            error: 0.051
+            value: 0.73
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.431
+        T2:
+            error: 0.014
+            value: 0.207
+        hetNOE:
+            error: 0.056
+            value: 0.8
+    750.0:
+        T1:
+            error: 0.039
+            value: 0.568
+        T2:
+            error: 0.01
+            value: 0.151
+        hetNOE:
+            error: 0.058
+            value: 0.83
+35PHE:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.363
+        T2:
+            error: 0.013
+            value: 0.189
+        hetNOE:
+            error: 0.043
+            value: 0.62
+    600.0:
+        T1:
+            error: 0.031
+            value: 0.446
+        T2:
+            error: 0.014
+            value: 0.211
+        hetNOE:
+            error: 0.052
+            value: 0.74
+    750.0:
+        T1:
+            error: 0.049
+            value: 0.564
+        T2:
+            error: 0.011
+            value: 0.168
+        hetNOE:
+            error: 0.056
+            value: 0.8
+36GLY:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.363
+        T2:
+            error: 0.013
+            value: 0.189
+        hetNOE:
+            error: 0.048
+            value: 0.69
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.431
+        T2:
+            error: 0.013
+            value: 0.191
+        hetNOE:
+            error: 0.053
+            value: 0.75
+    750.0:
+        T1:
+            error: 0.037
+            value: 0.531
+        T2:
+            error: 0.011
+            value: 0.159
+        hetNOE:
+            error: 0.055
+            value: 0.79
+37LYS:
+    500.0:
+        T1:
+            error: 0.028
+            value: 0.411
+        T2:
+            error: 0.014
+            value: 0.205
+        hetNOE:
+            error: 0.045
+            value: 0.64
+    600.0:
+        T1:
+            error: 0.031
+            value: 0.444
+        T2:
+            error: 0.016
+            value: 0.235
+        hetNOE:
+            error: 0.042
+            value: 0.61
+    750.0:
+        T1:
+            error: 0.039
+            value: 0.564
+        T2:
+            error: 0.012
+            value: 0.178
+        hetNOE:
+            error: 0.065
+            value: 0.93
+38CYS:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.378
+        T2:
+            error: 0.012
+            value: 0.18
+        hetNOE:
+            error: 0.04
+            value: 0.57
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.423
+        T2:
+            error: 0.013
+            value: 0.188
+        hetNOE:
+            error: 0.051
+            value: 0.73
+    750.0:
+        T1:
+            error: 0.037
+            value: 0.531
+        T2:
+            error: 0.01
+            value: 0.149
+        hetNOE:
+            error: 0.062
+            value: 0.88
+3ALA:
+    500.0:
+        T1:
+            error: 0.055
+            value: 0.806
+        T2:
+            error: 0.032
+            value: 0.454
+        hetNOE:
+            error: 0.03
+            value: -1.2
+    600.0:
+        T1:
+            error: 0.072
+            value: 1.041
+        T2:
+            error: 0.053
+            value: 0.763
+        hetNOE:
+            error: 0.02
+            value: -0.7
+    750.0:
+        T1:
+            error: 0.084
+            value: 1.098
+        T2:
+            error: 0.112
+            value: 0.729
+        hetNOE:
+            error: 0.01
+            value: -0.5
+3ARG:
+    500.0:
+        T1:
+            error: 0.027
+            value: 0.395
+        T2:
+            error: 0.016
+            value: 0.23
+        hetNOE:
+            error: 0.025
+            value: 0.35
+    600.0:
+        T1:
+            error: 0.027
+            value: 0.48
+        T2:
+            error: 0.012
+            value: 0.245
+        hetNOE:
+            error: 0.03
+            value: 0.44
+    750.0:
+        T1:
+            error: 0.03
+            value: 0.578
+        T2:
+            error: 0.011
+            value: 0.224
+        hetNOE:
+            error: 0.042
+            value: 0.6
+4VAL:
+    500.0:
+        T1:
+            error: 0.044
+            value: 0.641
+        T2:
+            error: 0.039
+            value: 0.458
+        hetNOE:
+            error: 0.11
+            value: -0.4
+    600.0:
+        T1:
+            error: 0.058
+            value: 0.833
+        T2:
+            error: 0.04
+            value: 0.571
+        hetNOE:
+            error: 0.05
+            value: -0.0
+    750.0:
+        T1:
+            error: 0.06
+            value: 0.862
+        T2:
+            error: 0.03
+            value: 0.436
+        hetNOE:
+            error: 0.05
+            value: -0.1
+5LEU:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.366
+        T2:
+            error: 0.013
+            value: 0.187
+        hetNOE:
+            error: 0.04
+            value: 0.57
+    600.0:
+        T1:
+            error: 0.03
+            value: 0.44
+        T2:
+            error: 0.012
+            value: 0.172
+        hetNOE:
+            error: 0.048
+            value: 0.69
+    750.0:
+        T1:
+            error: 0.041
+            value: 0.526
+        T2:
+            error: 0.009
+            value: 0.116
+        hetNOE:
+            error: 0.048
+            value: 0.69
+5SER:
+    500.0:
+        T1:
+            error: 0.035
+            value: 0.5
+        T2:
+            error: 0.022
+            value: 0.308
+        hetNOE:
+            error: 0.15
+            value: -0.0
+    600.0:
+        T1:
+            error: 0.044
+            value: 0.625
+        T2:
+            error: 0.024
+            value: 0.346
+        hetNOE:
+            error: 0.012
+            value: 0.17
+    750.0:
+        T1:
+            error: 0.048
+            value: 0.699
+        T2:
+            error: 0.021
+            value: 0.3
+        hetNOE:
+            error: 0.032
+            value: 0.46
+6CYS:
+    500.0:
+        T1:
+            error: 0.026
+            value: 0.374
+        T2:
+            error: 0.013
+            value: 0.195
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    600.0:
+        T1:
+            error: 0.031
+            value: 0.448
+        T2:
+            error: 0.013
+            value: 0.189
+        hetNOE:
+            error: 0.051
+            value: 0.73
+    750.0:
+        T1:
+            error: 0.039
+            value: 0.568
+        T2:
+            error: 0.011
+            value: 0.147
+        hetNOE:
+            error: 0.056
+            value: 0.8
+6VAL:
+    500.0:
+        T1:
+            error: 0.03
+            value: 0.432
+        T2:
+            error: 0.018
+            value: 0.255
+        hetNOE:
+            error: 0.083
+            value: 0.33
+    600.0:
+        T1:
+            error: 0.039
+            value: 0.561
+        T2:
+            error: 0.018
+            value: 0.259
+        hetNOE:
+            error: 0.027
+            value: 0.39
+    750.0:
+        T1:
+            error: 0.045
+            value: 0.653
+        T2:
+            error: 0.015
+            value: 0.215
+        hetNOE:
+            error: 0.044
+            value: 0.63
+7ASP:
+    500.0:
+        T1:
+            error: 0.027
+            value: 0.395
+        T2:
+            error: 0.016
+            value: 0.182
+        hetNOE:
+            error: 0.066
+            value: 0.66
+    600.0:
+        T1:
+            error: 0.032
+            value: 0.471
+        T2:
+            error: 0.016
+            value: 0.238
+        hetNOE:
+            error: 0.044
+            value: 0.63
+    750.0:
+        T1:
+            error: 0.04
+            value: 0.578
+        T2:
+            error: 0.019
+            value: 0.163
+        hetNOE:
+            error: 0.051
+            value: 0.72
+7GLY:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.362
+        T2:
+            error: 0.013
+            value: 0.186
+        hetNOE:
+            error: 0.042
+            value: 0.6
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.427
+        T2:
+            error: 0.014
+            value: 0.208
+        hetNOE:
+            error: 0.051
+            value: 0.73
+    750.0:
+        T1:
+            error: 0.046
+            value: 0.529
+        T2:
+            error: 0.009
+            value: 0.14
+        hetNOE:
+            error: 0.055
+            value: 0.79
+8CYS:
+    500.0:
+        T1:
+            error: 0.027
+            value: 0.395
+        T2:
+            error: 0.013
+            value: 0.186
+        hetNOE:
+            error: 0.046
+            value: 0.66
+    600.0:
+        T1:
+            error: 0.035
+            value: 0.505
+        T2:
+            error: 0.014
+            value: 0.208
+        hetNOE:
+            error: 0.047
+            value: 0.67
+    750.0:
+        T1:
+            error: 0.06
+            value: 0.625
+        T2:
+            error: 0.01
+            value: 0.15
+        hetNOE:
+            error: 0.051
+            value: 0.73
+8SER:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.366
+        T2:
+            error: 0.012
+            value: 0.179
+        hetNOE:
+            error: 0.046
+            value: 0.65
+    600.0:
+        T1:
+            error: 0.029
+            value: 0.418
+        T2:
+            error: 0.013
+            value: 0.185
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    750.0:
+        T1:
+            error: 0.038
+            value: 0.515
+        T2:
+            error: 0.009
+            value: 0.135
+        hetNOE:
+            error: 0.056
+            value: 0.8
+9ASP:
+    500.0:
+        T1:
+            error: 0.023
+            value: 0.34
+        T2:
+            error: 0.012
+            value: 0.173
+        hetNOE:
+            error: 0.049
+            value: 0.7
+    600.0:
+        T1:
+            error: 0.027
+            value: 0.396
+        T2:
+            error: 0.012
+            value: 0.174
+        hetNOE:
+            error: 0.047
+            value: 0.67
+    750.0:
+        T1:
+            error: 0.032
+            value: 0.467
+        T2:
+            error: 0.01
+            value: 0.146
+        hetNOE:
+            error: 0.056
+            value: 0.8
+9SER:
+    500.0:
+        T1:
+            error: 0.025
+            value: 0.363
+        T2:
+            error: 0.012
+            value: 0.178
+        hetNOE:
+            error: 0.039
+            value: 0.55
+    600.0:
+        T1:
+            error: 0.031
+            value: 0.456
+        T2:
+            error: 0.008
+            value: 0.122
+        hetNOE:
+            error: 0.044
+            value: 0.63
+    750.0:
+        T1:
+            error: 0.049
+            value: 0.534
+        T2:
+            error: 0.006
+            value: 0.092
+        hetNOE:
+            error: 0.05
+            value: 0.72
