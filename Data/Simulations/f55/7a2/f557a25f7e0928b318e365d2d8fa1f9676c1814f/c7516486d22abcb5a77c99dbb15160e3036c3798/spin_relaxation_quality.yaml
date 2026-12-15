@@ -1,0 +1,168 @@
+10LEU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+11ASP:
+  R1: 0.8270674331957135
+  R2: 0
+  hetNOE: 0.9946077455352988
+15GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+22ASP:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+23PHE:
+  R1: 0.4174269748553934
+  R2: 0
+  hetNOE: 1.2692398489358019
+24VAL:
+  R1: 0
+  R2: 0
+  hetNOE: 0.7039170591301238
+26ASP:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+30GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+31ALA:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+32LEU:
+  R1: 0
+  R2: 0
+  hetNOE: 0.8005852102513997
+34ASP:
+  R1: 0
+  R2: 0
+  hetNOE: 0.259224118196999
+35GLY:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+41TYR:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+42VAL:
+  R1: 0
+  R2: 0
+  hetNOE: 0.5495477260296919
+43VAL:
+  R1: 1.0400561372644148
+  R2: 0
+  hetNOE: 2.732127195061126
+44GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0.7490812149651043
+48GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+49THR:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+50ALA:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+51ASP:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+52THR:
+  R1: 0.5638013942822038
+  R2: 0
+  hetNOE: 2.16054155455206
+53LEU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+54GLY:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+57ALA:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+58GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+59LYS:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+64VAL:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+65GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0.5133176473365084
+70GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+71ALA:
+  R1: 0.05806883652851291
+  R2: 0
+  hetNOE: 0.4950315168737143
+76ALA:
+  R1: 0.3202442110068948
+  R2: 0
+  hetNOE: 0.04025659226700551
+77GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+78PHE:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+80GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+81GLY:
+  R1: 0.16135338322418402
+  R2: 0
+  hetNOE: 0
+83ALA:
+  R1: 0
+  R2: 0
+  hetNOE: 3.407446894337907
+84GLY:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+85GLU:
+  R1: 0
+  R2: 0
+  hetNOE: 1.7833515558493898
+86ALA:
+  R1: 0.0009067552003889645
+  R2: 0
+  hetNOE: 0
+91LYS:
+  R1: 0
+  R2: 0
+  hetNOE: 0
+9ILE:
+  R1: 0.41836363836707813
+  R2: 0
+  hetNOE: 0
+Averages:
+  R1: 0
+  R2: 0
+  hetNOE: 0.4477906415711421

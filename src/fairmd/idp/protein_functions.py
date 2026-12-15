@@ -79,7 +79,20 @@ def create_contact_map_plot(probabilities_df, output_file):
     print(f"Contact map saved as {output_file}.")
 
 
-def calculate_distances(gro_file, xtc_file):
+def calculate_distances(gro_file, xtc_file, csv_file=None, stride=1):
+    """Mean CA-CA distance map, averaged over the trajectory.
+
+    :param gro_file: structure file
+    :param xtc_file: trajectory file
+    :param csv_file: if given, the map is written there (0.001 A precision,
+        which is far below the statistical uncertainty of the mean).  Earlier
+        versions wrote a fixed ``CA_avg_distances.csv`` into the *current
+        working directory*, so every system overwrote the previous one; pass an
+        absolute path inside the simulation folder instead.
+    :param stride: use every ``stride``-th frame (default: every frame)
+
+    :return: DataFrame of mean distances in A, residues numbered from 1
+    """
     u = mda.Universe(gro_file, xtc_file)
     CAatoms = u.select_atoms("name CA")
 
@@ -88,10 +101,13 @@ def calculate_distances(gro_file, xtc_file):
     num_frames = 0
 
     # Iterate through all frames
-    for ts in u.trajectory:
+    for ts in u.trajectory[::stride]:
         distances_array = distances.distance_array(CAatoms.positions, CAatoms.positions)
         sum_distances += distances_array
         num_frames += 1
+
+    if num_frames == 0:
+        raise ValueError(f"No frames read from {xtc_file}")
 
     # Calculate average distances
     avg_distances = sum_distances / num_frames
@@ -102,11 +118,11 @@ def calculate_distances(gro_file, xtc_file):
     # Add column and index names
     df.columns = [f"{i+1}" for i in range(num_residues)]
     df.index = [f"{i+1}" for i in range(num_residues)]
+    df.attrs["frames_used"] = num_frames
 
-    # Save the DataFrame as a CSV file
-    csv_filename = "CA_avg_distances.csv"
-    df.to_csv(csv_filename)
-    print(f"Saved {csv_filename}")
+    if csv_file is not None:
+        df.to_csv(csv_file, float_format="%.3f")
+        print(f"Saved {csv_file} ({num_frames} frames)")
 
     return df
 
@@ -135,6 +151,118 @@ def create_distance_map_plot(probabilities_df, output_file):
     plt.savefig(output_file, dpi=600)
     plt.close()
     print(f"Distance map saved as {output_file}.")
+
+
+## ---------------------------------------------------------------------------
+## Flory scaling exponent from the mean CA-CA distance map
+## ---------------------------------------------------------------------------
+
+#: expected mean distance between consecutive CA atoms, A
+CA_BOND = 3.8
+CA_BOND_TOL = 0.3
+#: shortest sequence separation entering the fit
+FLORY_SMIN = 5
+
+
+def internal_scaling_profile(distance_map):
+    """Condense a mean CA-CA distance map to the internal scaling profile.
+
+    :param distance_map: (N, N) array or DataFrame of mean distances in A
+
+    :return: (s, R_s) with s = |i - j| = 1 ... N-1 and R_s the mean distance
+        between residue pairs separated by s
+    """
+    mean = np.asarray(
+        distance_map.values if hasattr(distance_map, "values") else distance_map,
+        dtype=float,
+    )
+    if mean.ndim != 2 or mean.shape[0] != mean.shape[1]:
+        raise ValueError(f"distance map must be square, got {mean.shape}")
+    s = np.arange(1, mean.shape[0])
+    rs = np.array([np.diagonal(mean, k).mean() for k in s])
+    return s, rs
+
+
+def _fit_powerlaw(s, rs, lo, hi):
+    """Least-squares fit of R_s = b s^nu in log-log space over lo <= s <= hi."""
+    m = (s >= lo) & (s <= hi)
+    if m.sum() < 4:
+        return np.nan, np.nan, np.nan, int(m.sum())
+    x, y = np.log(s[m]), np.log(rs[m])
+    nu, lnb = np.polyfit(x, y, 1)
+    r2 = 1 - np.sum((y - (nu * x + lnb)) ** 2) / np.sum((y - y.mean()) ** 2)
+    return float(nu), float(np.exp(lnb)), float(r2), int(m.sum())
+
+
+def flory_from_distance_map(distance_map, smin=FLORY_SMIN):
+    """Flory scaling exponent of an ensemble from its mean CA-CA distance map.
+
+    The internal scaling profile <R_s> = b s^nu, s = |i - j|, is fitted by
+    linear least squares in log-log space for s >= ``smin``.  nu is the Flory
+    scaling exponent: 0.33 for a collapsed globule, 0.5 for a theta chain,
+    ~0.588 for a self-avoiding walk in a good solvent.
+
+    A chain that is broken across periodic boundaries gives a meaningless,
+    often negative, exponent, so the mean distance between consecutive CA atoms
+    is reported as ``ca_bond_A`` and gated against 3.8 +- 0.3 A; entries with
+    ``ok = False`` must not be used.
+
+    :param distance_map: (N, N) array or DataFrame of mean distances in A
+    :param smin: shortest sequence separation entering the fit
+
+    :return: dict with the fit, the connectivity check and the profile
+    """
+    s, rs = internal_scaling_profile(distance_map)
+    n = len(s) + 1
+
+    bond = float(rs[0])
+    nu, b, r2, npts = _fit_powerlaw(s, rs, smin, n - 1)
+    nu_h, b_h, r2_h, _ = _fit_powerlaw(s, rs, smin, max(smin + 3, n // 2))
+
+    mean = np.asarray(
+        distance_map.values if hasattr(distance_map, "values") else distance_map,
+        dtype=float,
+    )
+
+    return {
+        "N": int(n),
+        "smin": int(smin),
+        "ca_bond_A": round(bond, 3),
+        "ok": bool(abs(bond - CA_BOND) <= CA_BOND_TOL),
+        "nu": nu,
+        "b_A": b,
+        "r2": r2,
+        "n_separations": npts,
+        "nu_short": nu_h,
+        "b_short_A": b_h,
+        "r2_short": r2_h,
+        "Ree_A": float(mean[0, -1]),
+        "Rs_profile_A": [round(float(v), 3) for v in rs],
+    }
+
+
+def calculate_flory_scaling(distance_map_csv, output_file=None, smin=FLORY_SMIN,
+                            extra=None):
+    """Flory scaling exponent of a databank entry from its stored distance map.
+
+    :param distance_map_csv: ``Distance_map.csv`` written by
+        :func:`calculate_distances`
+    :param output_file: if given, the result is written there as YAML
+    :param smin: shortest sequence separation entering the fit
+    :param extra: additional keys to record (e.g. which trajectory was used)
+
+    :return: the dict described in :func:`flory_from_distance_map`
+    """
+    df = pd.read_csv(distance_map_csv, index_col=0)
+    result = flory_from_distance_map(df, smin=smin)
+    if extra:
+        result.update(extra)
+    if output_file is not None:
+        with open(output_file, "w") as f:
+            yaml.dump(result, f, sort_keys=False, default_flow_style=False)
+        print(f"Saved {output_file}: nu = {result['nu']:.3f} "
+              f"(R2 = {result['r2']:.3f}, ok = {result['ok']})")
+    return result
 
 
 def calculate_backbone_correlations(gro_file, xtc_file, output_file):

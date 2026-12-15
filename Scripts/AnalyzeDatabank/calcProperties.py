@@ -55,6 +55,8 @@ for system in systems:
     Contact_map_file = dataFolder + "Contact_map.png"
     Contact_map_file_csv = dataFolder + "Contact_map.csv"
     distance_map_file = dataFolder + "Distance_map.png"
+    distance_map_file_csv = dataFolder + "Distance_map.csv"
+    flory_scaling_file = dataFolder + "flory_scaling.yaml"
     backbone_correlation_file = dataFolder + "Backbone_correlations.png" 
     rog_file = dataFolder + "gyrate.xvg"
     dynamic_landscape_file = dataFolder + 'dynamic_landscape_Coeffs.yaml'
@@ -71,6 +73,12 @@ for system in systems:
         "Contact_map_file": Contact_map_file,
         "Contact_map_file_csv": Contact_map_file_csv,
         "distance_map_file": distance_map_file,
+        # The numeric map is what the Flory scaling exponent is fitted from.
+        # NOTE: entries analysed before it existed have the PNG but not the
+        # CSV, so they count as incomplete here and their trajectory is
+        # re-downloaded.  Use Scripts/AnalyzeDatabank/calcDistanceMaps.py to
+        # backfill them with a bounded disk footprint.
+        "distance_map_file_csv": distance_map_file_csv,
         "backbone_correlation_file": backbone_correlation_file,
         "rog_file": rog_file,
         "dynamic_landscape_file": dynamic_landscape_file,
@@ -303,9 +311,24 @@ for system in systems:
     
     print('Calculate distance maps')
     # Calculate distance maps
-    if (not os.path.isfile(distance_map_file)):
-        probabilities_df = calculate_distances(gro_fname, trj_fname_noPBC)
+    if (not os.path.isfile(distance_map_file)) or (not os.path.isfile(distance_map_file_csv)):
+        probabilities_df = calculate_distances(
+            gro_fname, trj_fname_noPBC, csv_file=distance_map_file_csv
+        )
         create_distance_map_plot(probabilities_df, distance_map_file)
+
+    print('Calculate Flory scaling exponent')
+    ## Fitted from the stored distance map, so no trajectory is needed once
+    ## Distance_map.csv exists.
+    if (not os.path.isfile(flory_scaling_file)) and os.path.isfile(distance_map_file_csv):
+        try:
+            calculate_flory_scaling(
+                distance_map_file_csv,
+                output_file=flory_scaling_file,
+                extra={'trajectory': os.path.basename(trj_fname_noPBC)},
+            )
+        except Exception as e:
+            print('Flory scaling calculation failed: ', e)
 
     print('Calculate backbone correlations')
     ## Calculate backbone correlations

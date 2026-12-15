@@ -6,6 +6,22 @@
 :description: The script adds a simulation into the Databank based on ``info.yaml``
               file.
 
+``info.yaml`` must contain ``PROTEIN_CLASS`` with one of the values
+``folded``, ``partially_folded`` or ``unfolded``.
+
+In addition to the basic README.yaml fields, the script automatically
+determines
+
+- ``water_model`` from the TPR file (GROMACS only, needs ``gmx`` on PATH),
+- ``PH`` and ``PH_DETERMINATION`` from the protonation states in the TPR file
+  (GROMACS only),
+- ``cross_link_data.yaml`` with the best UniProt and PDB hits of the protein
+  sequence (BLAST at EMBL-EBI, needs internet access).
+
+If one of these automatic steps fails, a warning is printed and the simulation
+is still added; the missing information can be added later with
+create_quality_table.py, calcSimulationPH.py and connect_to_Uniprot_and_pdb.py.
+
 Usage:
     AddData.py Script [-h] [-f FILE] [-d] [-n] [-w WORK_DIR] [-o OUTPUT_DIR]
 
@@ -25,7 +41,9 @@ Returning error codes:
 """
 
 import os
+import sys
 import argparse
+from pathlib import Path
 import yaml
 import logging
 import shutil
@@ -59,6 +77,15 @@ from fairmd.idp.databankLibrary import (
 )
 from fairmd.idp.settings.molecules import Lipid, NonLipid
 from fairmd.idp.settings.engines import get_struc_top_traj_fnames, software_dict
+from fairmd.idp.simulation_ph import ph_from_topology
+
+# Water-model detection lives in Scripts/AnalyzeDatabank/water_model.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "AnalyzeDatabank"))
+from water_model import get_water_model  # noqa: E402
+from connect_to_Uniprot_and_pdb import write_cross_link_data  # noqa: E402
+
+# Allowed values of PROTEIN_CLASS in info.yaml (same as add_protein_class.py).
+VALID_PROTEIN_CLASSES = ("folded", "partially_folded", "unfolded")
 
 pd.set_option("display.max_rows", 500)
 pd.set_option("display.max_columns", 500)
@@ -125,6 +152,15 @@ if __name__ == "__main__":
     pp = pprint.PrettyPrinter(width=41, compact=True)
     if logger.isEnabledFor(logging.DEBUG):
         pp.pprint(yaml.dump(info_yaml))
+
+    # The curated folding class must be given by the user in info.yaml.
+    protein_class = info_yaml.get("PROTEIN_CLASS")
+    if protein_class not in VALID_PROTEIN_CLASSES:
+        logger.error(
+            f"'PROTEIN_CLASS' in {input_path} must be one of "
+            f"{', '.join(VALID_PROTEIN_CLASSES)} (got {protein_class!r}), aborting"
+        )
+        quit(1)
 
     # validate yaml entries and return updated sim dict
     try:
@@ -604,6 +640,37 @@ if __name__ == "__main__":
     logger.info(f"TEMPERATURE: {str(sim['TEMPERATURE'])}")
     logger.info(f"LENGTH OF THE TRAJECTORY: {str(sim['TRJLENGTH'])}")
 
+    # ---- Water model and pH from the TPR file (GROMACS only)
+    # Failures are logged but do not stop the script; the fields can be added
+    # later with create_quality_table.py (water model) and calcSimulationPH.py (pH).
+    if sim["SOFTWARE"].upper() == "GROMACS":
+        try:
+            # None means that no water was found in the TPR.
+            sim["water_model"] = get_water_model(top, gmx="gmx")
+            logger.info(f"Water model: {sim['water_model']}")
+            if sim["water_model"] and sim["water_model"].startswith("unknown"):
+                logger.warning("Water model not recognised. CHECK RESULTS MANUALLY!")
+        except Exception as e:
+            logger.warning(f"Could not identify the water model from {top}: {e}")
+
+        if "PROTEIN" in sim["COMPOSITION"]:
+            try:
+                ph_result = ph_from_topology(top)
+                sim["PH"] = ph_result.pop("PH")
+                ph_result["METHOD"] = "protonation states in TPR"
+                sim["PH_DETERMINATION"] = ph_result
+                logger.info(f"PH: {sim['PH']}  range {ph_result['RANGE']}")
+                if not ph_result["CONSISTENT"]:
+                    logger.warning("Protonation states are mutually inconsistent."
+                                   " CHECK RESULTS MANUALLY!")
+            except Exception as e:
+                logger.warning(f"Could not determine the pH from {top}: {e}")
+    else:
+        logger.warning(
+            f"Water model and pH are determined only from GROMACS TPR files;"
+            f" skipped for {sim['SOFTWARE']}."
+        )
+
     # Check that the number of atoms between data and README.yaml match
 
     natoms_trj = u.atoms.n_atoms
@@ -689,5 +756,24 @@ if __name__ == "__main__":
     with open(outfile_dict, "w") as f:
         yaml.dump(sim._store, f, sort_keys=False, default_flow_style=False)
     shutil.copyfile(outfile_dict, os.path.join(directory_path, "README.yaml"))
+
+    # ---- Cross-link the protein sequence with UniProt and PDB (BLAST at EMBL-EBI)
+    sequence = (sim["COMPOSITION"].get("PROTEIN") or {}).get("SEQUENCE")
+    if sequence:
+        cross_link_file = os.path.join(directory_path, "cross_link_data.yaml")
+        logger.info("Searching UniProt and PDB with BLAST (this can take several minutes)...")
+        try:
+            results = write_cross_link_data(sequence, cross_link_file)
+            best = max(results["uniprot"], key=lambda hit: hit["similarity_%"], default=None)
+            if best:
+                logger.info(f"Best UniProt hit: {best['title']} ({best['similarity_%']} % similarity)")
+            logger.info(f"Saved UniProt/PDB cross-links to '{cross_link_file}'")
+        except Exception as e:
+            logger.warning(
+                f"UniProt/PDB cross-linking failed: {e}. Run"
+                " connect_to_Uniprot_and_pdb.py later to add cross_link_data.yaml."
+            )
+    else:
+        logger.warning("No protein sequence found; skipping UniProt/PDB cross-linking.")
 
     logger.info("Script completed successfully!")

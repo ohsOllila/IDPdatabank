@@ -79,6 +79,7 @@ PH_DETERMINATION:
   - 6.54
   - 3.67
 PREEQTIME: 0
+PROTEIN_CLASS: partially_folded
 PUBLICATION: unpublished
 SOFTWARE: gromacs
 SOFTWARE_VERSION: null
@@ -94,4 +95,3 @@ TRJ:
 TRJLENGTH: 1000010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P/2005s
-PROTEIN_CLASS: partially_folded

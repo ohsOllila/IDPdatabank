@@ -1,4 +1,3 @@
-ID: 521
 AUTHORS_CONTACT: Tobias Rindfleisch
 COMPOSITION:
   PROTEIN:
@@ -76,9 +75,11 @@ EXPERIMENT:
 FF: DES-amber
 FF_DATE: null
 FF_SOURCE: null
+ID: 521
 LOG: null
 NUMBER_OF_ATOMS: 156485
 PREEQTIME: 0
+PROTEIN_CLASS: unfolded
 PUBLICATION: https://doi.org/10.1021/acs.jctc.5c00854
 SOFTWARE: gromacs
 SOFTWARE_VERSION: null
@@ -99,4 +100,3 @@ TRJ:
 TRJLENGTH: 1200030.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P-D
-PROTEIN_CLASS: unfolded

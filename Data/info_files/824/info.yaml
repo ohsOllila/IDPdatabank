@@ -32,3 +32,4 @@ TOP: 3_dynamics-files_production_runs-G68A-ff99SBdisp_a99SBdisp.tar.gz/3_dynamic
 TEMPERATURE: 300
 
 TYPEOFSYSTEM: protein
+PROTEIN_CLASS: unfolded

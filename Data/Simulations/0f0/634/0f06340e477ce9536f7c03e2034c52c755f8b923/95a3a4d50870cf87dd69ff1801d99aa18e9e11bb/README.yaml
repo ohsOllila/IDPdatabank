@@ -96,6 +96,7 @@ PH_DETERMINATION:
   - 8.0
   - 9.84
 PREEQTIME: 0
+PROTEIN_CLASS: unfolded
 PUBLICATION: https://doi.org/10.26434/chemrxiv-2025-m5m0p
 SOFTWARE: gromacs
 SOFTWARE_VERSION: null
@@ -111,4 +112,3 @@ TRJ:
 TRJLENGTH: 1500010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P
-PROTEIN_CLASS: unfolded

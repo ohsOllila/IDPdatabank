@@ -32,3 +32,4 @@ TOP: 3_dynamics-files_production_runs-G68A-ff99SBws_tip4p2005s.tar.gz/3_dynamics
 TEMPERATURE: 300
 
 TYPEOFSYSTEM: protein
+PROTEIN_CLASS: unfolded

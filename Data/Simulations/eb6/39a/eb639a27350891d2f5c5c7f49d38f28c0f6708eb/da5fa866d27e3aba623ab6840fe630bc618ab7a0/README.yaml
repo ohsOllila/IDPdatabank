@@ -101,6 +101,7 @@ PH_DETERMINATION:
   - 6.54
   - 8.0
 PREEQTIME: 0
+PROTEIN_CLASS: folded
 PUBLICATION: null
 SOFTWARE: gromacs
 SOFTWARE_VERSION: 2023.2
@@ -117,4 +118,3 @@ TRJLENGTH: 1000010.0
 TYPEOFSYSTEM: protein
 WARNINGS: rotation removed
 water_model: null
-PROTEIN_CLASS: folded

@@ -73,6 +73,7 @@ PH_DETERMINATION:
   - 3.67
   - 8.0
 PREEQTIME: 0
+PROTEIN_CLASS: unfolded
 PUBLICATION: unpublished
 SOFTWARE: gromacs
 SOFTWARE_VERSION: null
@@ -88,4 +89,3 @@ TRJ:
 TRJLENGTH: 800010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P-D
-PROTEIN_CLASS: unfolded

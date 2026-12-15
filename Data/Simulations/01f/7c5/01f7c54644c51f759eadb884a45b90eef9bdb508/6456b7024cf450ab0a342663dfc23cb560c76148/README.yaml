@@ -92,6 +92,7 @@ PH_DETERMINATION:
   - 6.54
   - 8.0
 PREEQTIME: 10
+PROTEIN_CLASS: folded
 PUBLICATION: http://dx.doi.org/10.7717/peerj.5412
 SOFTWARE: gromacs
 SOFTWARE_VERSION: null
@@ -107,4 +108,3 @@ TRJ:
 TRJLENGTH: 400010.0
 TYPEOFSYSTEM: protein
 water_model: TIP4P-Ew
-PROTEIN_CLASS: folded

@@ -32,3 +32,4 @@ TOP: 3_dynamics-files_production_runs-G68A-DES_amber_tip4p_D.tar.gz/3_dynamics-f
 TEMPERATURE: 300
 
 TYPEOFSYSTEM: protein
+PROTEIN_CLASS: unfolded

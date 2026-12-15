@@ -32,3 +32,4 @@ TOP: 3_dynamics-files_production_runs-WT-ff03ws_tip4p2005s.tar.gz/3_dynamics-fil
 TEMPERATURE: 300
 
 TYPEOFSYSTEM: protein
+PROTEIN_CLASS: unfolded

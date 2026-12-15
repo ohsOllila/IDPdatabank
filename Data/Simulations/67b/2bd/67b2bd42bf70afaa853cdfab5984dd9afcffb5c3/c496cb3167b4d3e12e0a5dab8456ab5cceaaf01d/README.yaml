@@ -1,0 +1,60 @@
+ID: 546
+DOI: 10.17617/3.4I538Z
+SOFTWARE: gromacs
+TRJ:
+- - struc_00.xtc
+TPR:
+- - struc_00.tpr
+PREEQTIME: 0
+TIMELEFTOUT: 200
+COMPOSITION:
+  PROTEIN:
+    SEQUENCE: MAAKGDGNILDDLNEATKKASDFVTDKTKEALADGEKAKDYVVEKNSETADTLGKEAEKAAAYVEEKAKEAANKAAEFAEGKAGEAKDATK
+  SOL:
+    NAME: SOL
+    MAPPING: mappingTIP4P2005water.yaml
+    COUNT: 38788
+  SOD:
+    NAME: NA
+    MAPPING: mappingNAgmx.yaml
+    COUNT: 6
+DIR_WRK: /media/julianne/DATA/Lipids/IDPdatabank/downloads/
+PUBLICATION: https://doi.org/10.1021/acs.jctc.5c00854
+AUTHORS_CONTACT: Tobias Rindfleisch
+SYSTEM: 3_dynamics-files_production_runs-G68A-ff03ws_tip4p2005s_struc_00
+SOFTWARE_VERSION: null
+FF: ff03ws
+FF_SOURCE: null
+FF_DATE: null
+CPT: null
+LOG: null
+TOP:
+- - topol.top
+TEMPERATURE: 300.0
+TYPEOFSYSTEM: protein
+PROTEIN_CLASS: unfolded
+SOURCE_FILES:
+  struc_00.xtc: 3_dynamics-files_production_runs-G68A-ff03ws_tip4p2005s.tar.gz/3_dynamics-files_production_runs-G68A-ff03ws_tip4p2005s/struc_00/struc_00.xtc
+  struc_00.tpr: 3_dynamics-files_production_runs-G68A-ff03ws_tip4p2005s.tar.gz/3_dynamics-files_production_runs-G68A-ff03ws_tip4p2005s/struc_00/struc_00.tpr
+  topol.top: 3_dynamics-files_production_runs-G68A-ff03ws_tip4p2005s.tar.gz/3_dynamics-files_production_runs-G68A-ff03ws_tip4p2005s/struc_00/topol.top
+TRAJECTORY_SIZE: 22234892256
+TRJLENGTH: 1200030.0
+water_model: TIP4P/2005s
+PH: 7.0
+PH_DETERMINATION:
+  RANGE:
+  - 4.25
+  - 8.0
+  CONSISTENT: true
+  PROTONATED:
+    LYS: 16
+    NTERM: 1
+    TYR: 2
+  DEPROTONATED:
+    ASP: 9
+    CTERM: 1
+    GLU: 13
+  PKA_SOURCE: Thurlkill et al., Protein Sci. 15, 1214 (2006)
+  METHOD: protonation states in TPR
+NUMBER_OF_ATOMS: 156488
+DATEOFRUNNING: 11/12/2026

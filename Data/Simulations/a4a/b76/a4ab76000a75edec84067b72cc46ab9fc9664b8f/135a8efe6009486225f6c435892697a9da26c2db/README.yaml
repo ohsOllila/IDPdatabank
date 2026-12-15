@@ -102,6 +102,7 @@ PH_DETERMINATION:
   - 6.54
   - 8.0
 PREEQTIME: 0
+PROTEIN_CLASS: partially_folded
 PUBLICATION: https://doi.org/10.26434/chemrxiv-2024-h3pmt-v2
 SOFTWARE: gromacs
 SOFTWARE_VERSION: null
@@ -118,4 +119,3 @@ TRJ:
 TRJLENGTH: 1000010.0
 TYPEOFSYSTEM: protein
 water_model: null
-PROTEIN_CLASS: partially_folded
