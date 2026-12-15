@@ -67,7 +67,8 @@ class Experiment:
 
         # Load sequence data
         if self.file_handler.file_exists(sequence_file):
-            self.sequence = self.file_handler.read_yaml(sequence_file)["sequence"][0]
+            sequence = self.file_handler.read_yaml(sequence_file)["sequence"][0]
+            self.sequence = "".join(sequence.split())
 
         # Load T1 metadata
         if self.file_handler.file_exists(t1_metadata_file):
@@ -80,7 +81,8 @@ class Experiment:
 
         # Load sequence data
         if self.file_handler.file_exists(sequence_file):
-            self.sequence = self.file_handler.read_yaml(sequence_file)["sequence"][0]
+            sequence = self.file_handler.read_yaml(sequence_file)["sequence"][0]
+            self.sequence = "".join(sequence.split())
 
         # Load chemical shift metadata
         if self.file_handler.file_exists(cs_metadata_file):
@@ -93,7 +95,8 @@ class Experiment:
 
         # Load sequence data
         if self.file_handler.file_exists(sequence_file):
-            self.sequence = self.file_handler.read_yaml(sequence_file)["sequence"][0]
+            sequence = self.file_handler.read_yaml(sequence_file)["sequence"][0]
+            self.sequence = "".join(sequence.split())
 
         # Load chemical shift metadata
         if self.file_handler.file_exists(cs_metadata_file):

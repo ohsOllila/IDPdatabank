@@ -28,6 +28,13 @@ import matplotlib.image as mpimg
 
 
 from fairmd.idp import NMLDB_SIMU_PATH, NMLDB_EXP_PATH, NMLDB_ROOT_PATH
+from fairmd.idp.bmrb_metadata import (
+    extract_entity_sequences_from_star,
+    extract_spin_relaxation_experiment_ids_from_star,
+    is_backbone_15n_measurement,
+    match_spin_relaxation_experiments,
+    spin_relaxation_types_explicitly_marked_15n,
+)
 
 
 def calculate_contact_probabilities(gro_file, xtc_file, cutoff):
@@ -759,7 +766,16 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
     response = requests.get(url)
     response.raise_for_status()
 
-    lines = response.text.splitlines()
+    star_data = response.text
+    lines = star_data.splitlines()
+    metadata_type = {
+        "heteronucl_T1_relaxation": "T1",
+        "heteronucl_T2_relaxation": "T2",
+        "heteronucl_NOEs": "hetNOE",
+    }[datatype]
+    allow_missing_annotations = metadata_type in (
+        spin_relaxation_types_explicitly_marked_15n(star_data)
+    )
 
     results = {}
 
@@ -951,8 +967,11 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
             atom_type = values[atom_type_index]
             isotope = values[isotope_index]
 
-            # Only use backbone 15N relaxation data
-            if atom_type != "N" or isotope != "15":
+            if not is_backbone_15n_measurement(
+                atom_type,
+                isotope,
+                allow_missing=allow_missing_annotations,
+            ):
                 i += 1
                 continue
             
@@ -1149,42 +1168,74 @@ def extract_data_from_BMRB_old(ID, datatype):
     return []
 
 
-def get_spin_relaxation_conditions_from_BMRB(BMRBid):
-    data = []
-    x = requests.get("http://api.bmrb.io/v2/entry/" + BMRBid + "/experiments")
-    data.append(x.json())
+def get_spin_relaxation_conditions_from_BMRB(BMRBid, experiment_ids):
+    """Store metadata for the relaxation experiments referenced by NMR-STAR."""
 
-    exp_data_path = "../../Data/Experiments/spin_relaxation/BMRBid" + BMRBid
-    if not os.path.isdir(exp_data_path):
-        execStr = f"mkdir {exp_data_path}"
-        os.system(execStr)
+    response = requests.get(
+        f"https://api.bmrb.io/v2/entry/{BMRBid}/experiments",
+        timeout=30,
+    )
+    response.raise_for_status()
+    bmrb_experiments = response.json()
 
+    exp_data_path = os.path.join(
+        NMLDB_EXP_PATH,
+        "spin_relaxation",
+        "BMRBid" + str(BMRBid),
+    )
+    os.makedirs(exp_data_path, exist_ok=True)
 
-    T1names = ['Het. Nuc. T1 relaxation', '2D 1H-15N HSQC-T1', 'T1/R1 relaxation', '15N R1', 'sqct1etf3gpsitc3d', 'Het. Nuc. T1 relaxation', '2D 1H-15N HSQC-T1', '15N T1', 'hsqct1etf3gpsitc3d.nlf', 'T1_relaxation_800', 'R1-measurement', 'T1', '3D 1H-15N t1 interleaved', '2D 15N HSQC T1', '2D 1H-15N R1 relaxation', 'T2 (H[n[T2(N)]])', '2D 1H-15N HSQC T1', '2D 1H-15N HSQC R1', '2D 15N-T1', '15N T1 relaxation', '15N T1 experiment', '"T1, T2, NOE"', '2D 1H-15N T1-HSQC', 'T1 experiments', '2D 1H-15N HSQC R1 edited', '2D R1 15','1H correlation']
-    T2names = ['Het. Nuc. T2 relaxation', '2D 1H-15N HSQC -T2', 'T2/R2 relaxation', '15N R2', 'hsqct2etf3gpsitc3d', 'Het. Nuc. T2 relaxation', '2D 1H-15N HSQC -T2', '15N T2', 'hsqct2etf3gpsitc3d.ac', 'T2_relaxation_800', 'R2 measurement', 'T2', '3D 1H-15N t2 interleaved', '2D 15N HSQC T2', '2D 1H-15N R2 relaxation', 'T1 (H[n[T1(N)]])', '2D 1H-15N HSQC T2', '2D 1H-15N HSQC R2', '2D 15N-T2', '15N T2 relaxation', '15N T2 experiment', '"T1, T2, NOE"', '2D 1H-15N T2-HSQC', 'T2 experiments', '2D 1H-15N HSQC R2 edited', '2D R2 15N', '1H correlation']
-    netNOEnames = ['15N-(1H) NOE', '2D 1H-15N HSQC-NOE','15N-(1H) NOE', 'hsqcnoef3gpsi', '1H 15N het NOE', '1H-15N heteronoe', '2D 1H-15N HSQC-NOE', '{1H}-15N NOE', 'HetNOE_relaxation_800', 'hetNOE measurement', 'HTNOE 1', '2D 1H-15N NOE with saturation', 'HETERONOE', '2D 15N HSQC Heteronuclear NOE', '2D 1H-15N heteronuclear NOE', '"1H,15N NOE"', '2D 1H-15N HSQC NOE', '2D 1H-15N HSQC hNOE', '2D 15N-HET-NOE', '2D 15N- HET-NOE', 'heteronuclear 1H-15N NOE', '"T1, T2, NOE"', '15N-1H NOE', '2D 1H-15N Het NOE', 'Heteronuclear NOE ratio', '2D NOE 15N', '1H correlation','{H}-15N NOE']
-    
+    metadata_files = {
+        "T1": "T1_metadata.yaml",
+        "T2": "T2_metadata.yaml",
+        "hetNOE": "hetNOE_metadata.yaml",
+    }
 
-    for i in data[0]:
-        #print(i)
-        print(i["Name"])
-        if i["Name"] in T1names:
-            metadata_file = exp_data_path + "/T1_metadata.yaml"
-            with open(metadata_file, "w") as file:
-                yaml.dump(i, file, sort_keys=True, default_flow_style=False, indent=4)
-            print("T1 metadata stored in ", metadata_file)
+    matched_experiments = match_spin_relaxation_experiments(
+        bmrb_experiments,
+        experiment_ids,
+    )
 
-        if i["Name"] in T2names:
-            metadata_file = exp_data_path + "/T2_metadata.yaml"
-            with open(metadata_file, "w") as file:
-                yaml.dump(i, file, sort_keys=True, default_flow_style=False, indent=4)
-            print("T2 metadata stored in ", metadata_file)
+    for data_type, metadata_filename in metadata_files.items():
+        referenced_ids = experiment_ids.get(data_type, [])
+        matches = matched_experiments.get(data_type, [])
 
-        if i["Name"] in netNOEnames:
-            metadata_file = exp_data_path + "/hetNOE_metadata.yaml"
-            with open(metadata_file, "w") as file:
-                yaml.dump(i, file, sort_keys=True, default_flow_style=False, indent=4)
-            print("hetNOE metadata stored in ", metadata_file)
+        if not matches:
+            print(
+                f"WARNING: No {data_type} metadata found for BMRB {BMRBid} "
+                f"and experiment IDs {referenced_ids}"
+            )
+            continue
+
+        if len(matches) > 1:
+            first_id = matches[0]["Experiment_ID"]
+            additional_ids = [match["Experiment_ID"] for match in matches[1:]]
+            print(
+                f"WARNING: Multiple {data_type} experiments matched BMRB {BMRBid}. "
+                f"Experiment {first_id} will use {metadata_filename}; additional "
+                f"experiments {additional_ids} will be stored in separate files."
+            )
+
+        for match_number, metadata in enumerate(matches):
+            if match_number == 0:
+                output_filename = metadata_filename
+            else:
+                filename_stem, filename_suffix = os.path.splitext(metadata_filename)
+                experiment_id = metadata["Experiment_ID"]
+                output_filename = (
+                    f"{filename_stem}_experiment_{experiment_id}{filename_suffix}"
+                )
+
+            metadata_file = os.path.join(exp_data_path, output_filename)
+            with open(metadata_file, "w") as output_file:
+                yaml.dump(
+                    metadata,
+                    output_file,
+                    sort_keys=True,
+                    default_flow_style=False,
+                    indent=4,
+                )
+            print(f"{data_type} metadata stored in {metadata_file}")
 
 
 #    print(data[0]['Het. Nuc. T1 relaxation'])
@@ -1192,13 +1243,19 @@ def get_spin_relaxation_conditions_from_BMRB(BMRBid):
 
 def get_chemical_shift_conditions_from_BMRB(BMRBid,chemical_shift_experiment):
     data = []
-    x = requests.get("http://api.bmrb.io/v2/entry/" + BMRBid + "/experiments")
+    x = requests.get(
+        f"https://api.bmrb.io/v2/entry/{BMRBid}/experiments",
+        timeout=30,
+    )
+    x.raise_for_status()
     data.append(x.json())
 
-    exp_data_path = "../../Data/Experiments/chemical_shift/BMRBid" + BMRBid
-    if not os.path.isdir(exp_data_path):
-        execStr = f"mkdir {exp_data_path}"
-        os.system(execStr)
+    exp_data_path = os.path.join(
+        NMLDB_EXP_PATH,
+        "chemical_shift",
+        "BMRBid" + str(BMRBid),
+    )
+    os.makedirs(exp_data_path, exist_ok=True)
 
     for i in data[0]:
         print(i["Name"], chemical_shift_experiment)
@@ -1323,10 +1380,12 @@ def extract_fasta_from_bmrb(bmrb_id: str, experiment_type) -> List[str]:
         if not sequences:
             raise ValueError(f"No sequence data found for BMRB ID: {bmrb_id}")
 
-        exp_data_path = "../../Data/Experiments/" + experiment_type + "/BMRBid" + bmrb_id
-        if not os.path.isdir(exp_data_path):
-            execStr = f"mkdir {exp_data_path}"
-            os.system(execStr)
+        exp_data_path = os.path.join(
+            NMLDB_EXP_PATH,
+            experiment_type,
+            "BMRBid" + str(bmrb_id),
+        )
+        os.makedirs(exp_data_path, exist_ok=True)
 
         fasta_file = exp_data_path + "/fasta.yaml"
         sequence_dict = {"sequence": sequences}
@@ -1357,50 +1416,7 @@ def _parse_sequences_from_star(star_data: str, bmrb_id: str) -> List[str]:
         List[str]: List of FASTA formatted sequences
     """
 
-    sequences = []
-
-    # Look for entity sequences in the NMR-STAR file
-    # Pattern to match sequence data in NMR-STAR format
-    entity_pattern = r"_Entity\.ID\s+(\d+).*?_Entity\.Polymer_seq_one_letter_code\s*\n([^_\n]*(?:\n[^_\n]*)*)"
-
-    matches = re.findall(entity_pattern, star_data, re.DOTALL | re.IGNORECASE)
-
-    for entity_id, seq_block in matches:
-        # Clean up the sequence - remove whitespace, quotes, and newlines
-        sequence = re.sub(r'[\'"\s\n\r]', "", seq_block.strip())
-
-        # Remove any remaining non-amino acid characters (except standard amino acids)
-        sequence = re.sub(r"[^ACDEFGHIKLMNPQRSTVWY]", "", sequence.upper())
-
-        if (
-            sequence and len(sequence) > 5
-        ):  # Only include sequences with reasonable length
-            # Get entity name if available
-            entity_name_pattern = (
-                rf"_Entity\.ID\s+{entity_id}.*?_Entity\.Name\s*\n([^\n]*)"
-            )
-            name_match = re.search(
-                entity_name_pattern, star_data, re.DOTALL | re.IGNORECASE
-            )
-
-            entity_name = ""
-            if name_match:
-                entity_name = name_match.group(1).strip().strip("'\"")
-
-            # Create FASTA header
-            header = f">BMRB:{bmrb_id}_Entity:{entity_id}"
-            if entity_name:
-                header += f" {entity_name}"
-
-            # Format sequence with 80 characters per line (standard FASTA format)
-            #formatted_seq = "\n".join(
-            #    [sequence[i : i + 80] for i in range(0, len(sequence), 80)]
-            #)
-
-            # fasta_entry = f"{header}\n{formatted_seq}"
-            #fasta_entry = f"{formatted_seq}"
-            fasta_entry = f"{sequence}"
-            sequences.append(fasta_entry)
+    sequences = extract_entity_sequences_from_star(star_data)
 
     # Alternative pattern for older BMRB formats
     if not sequences:
@@ -1612,9 +1628,10 @@ def get_spin_relaxations_from_BMRB(BMRBid):
     # Save
     # -------------------------------------------------------------
 
-    exp_data_path = (
-        "../../Data/Experiments/spin_relaxation/BMRBid"
-        + str(BMRBid)
+    exp_data_path = os.path.join(
+        NMLDB_EXP_PATH,
+        "spin_relaxation",
+        "BMRBid" + str(BMRBid),
     )
 
     if not os.path.isdir(exp_data_path):
@@ -2993,11 +3010,19 @@ def download_NMR_star_file(BMRBid):
     )
 
     # Chemical shift directory
-    cs_path = "../../Data/Experiments/chemical_shift/BMRBid" + BMRBid
+    cs_path = os.path.join(
+        NMLDB_EXP_PATH,
+        "chemical_shift",
+        "BMRBid" + str(BMRBid),
+    )
     os.makedirs(cs_path, exist_ok=True)
 
     # Spin relaxation directory
-    relaxation_path = "../../Data/Experiments/spin_relaxation/BMRBid" + BMRBid
+    relaxation_path = os.path.join(
+        NMLDB_EXP_PATH,
+        "spin_relaxation",
+        "BMRBid" + str(BMRBid),
+    )
     os.makedirs(relaxation_path, exist_ok=True)
 
     # Local filenames
@@ -4490,13 +4515,11 @@ def run_bift(dat_path, label):
     correction_factor = np.loadtxt(scale_factor_path)[0, 1]
     return q_r, I_r, sigma_r, correction_factor
 
-from fairmd.idp.saxs_uncertainty import complete_saxs_uncertainties, guess_sigma
-
-
-
 def read_experimental_dat(filename):
     """Read q, I(q), sigma from a raw experimental SAXS .dat file (SASBDB format).
     Converts q to 1/A if it looks like it's in 1/nm (qmax > 2)."""
+    from fairmd.idp.saxs_uncertainty import complete_saxs_uncertainties
+
     q, I, sigma = [], [], []
     with open(filename) as f:
         for line in f:
