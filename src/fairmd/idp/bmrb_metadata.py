@@ -11,6 +11,56 @@ SPIN_RELAXATION_LOOP_PREFIXES = {
 }
 
 
+def _has_experiment_token(name, token):
+    """Return whether an experiment name contains a standalone token."""
+
+    return re.search(rf"(?<![A-Z0-9]){token}(?![A-Z0-9])", name.upper()) is not None
+
+
+def _relaxation_types_from_experiment_name(name):
+    """Conservatively classify a relaxation experiment name."""
+
+    name = str(name).upper()
+    relaxation_types = set()
+
+    if _has_experiment_token(name, "T1") or _has_experiment_token(name, "R1"):
+        relaxation_types.add("T1")
+    if _has_experiment_token(name, "T2") or _has_experiment_token(name, "R2"):
+        relaxation_types.add("T2")
+
+    # NOESY is a different experiment from the steady-state heteronuclear NOE
+    # measurement stored by this databank. A bare "NOE" is also too ambiguous
+    # to use as a legacy metadata fallback.
+    compact_name = re.sub(r"[^A-Z0-9]", "", name)
+    heteronuclear_noe_markers = (
+        "HETNOE",
+        "HETERONOE",
+        "HETERONUCLEARNOE",
+        "HSQCNOE",
+        "15NNOE",
+        "NOE15N",
+        "1H15NNOE",
+        "15N1HNOE",
+    )
+    if "NOESY" not in compact_name and any(
+        marker in compact_name for marker in heteronuclear_noe_markers
+    ):
+        relaxation_types.add("hetNOE")
+
+    return relaxation_types
+
+
+def is_experiment_name_compatible(data_type, name):
+    """Reject names that clearly contradict a STAR relaxation reference."""
+
+    compact_name = re.sub(r"[^A-Z0-9]", "", str(name).upper())
+    if "NOESY" in compact_name:
+        return False
+
+    named_types = _relaxation_types_from_experiment_name(name)
+    return not named_types or data_type in named_types
+
+
 def _experiment_ids_from_star_loop(star_lines, loop_prefix):
     """Return experiment IDs from one type of NMR-STAR experiment loop."""
 
@@ -89,19 +139,10 @@ def _spin_relaxation_ids_from_experiment_list(star_lines):
                 values = shlex.split(stripped)
                 if len(values) > max(id_column, name_column):
                     experiment_id = values[id_column]
-                    name = values[name_column].upper()
-                    if "NOE" in name and experiment_id not in experiment_ids["hetNOE"]:
-                        experiment_ids["hetNOE"].append(experiment_id)
-                    if (
-                        ("T1" in name or "R1" in name)
-                        and experiment_id not in experiment_ids["T1"]
-                    ):
-                        experiment_ids["T1"].append(experiment_id)
-                    if (
-                        ("T2" in name or "R2" in name)
-                        and experiment_id not in experiment_ids["T2"]
-                    ):
-                        experiment_ids["T2"].append(experiment_id)
+                    name = values[name_column]
+                    for data_type in _relaxation_types_from_experiment_name(name):
+                        if experiment_id not in experiment_ids[data_type]:
+                            experiment_ids[data_type].append(experiment_id)
             data_line_number += 1
 
         return experiment_ids
@@ -142,14 +183,12 @@ def spin_relaxation_types_explicitly_marked_15n(star_data):
             if stripped and not stripped.startswith("#"):
                 values = shlex.split(stripped)
                 if len(values) > name_column:
-                    name = values[name_column].upper().replace(" ", "")
-                    if "15N" in name:
-                        if "NOE" in name:
-                            experiment_types.add("hetNOE")
-                        if "T1" in name or "R1" in name:
-                            experiment_types.add("T1")
-                        if "T2" in name or "R2" in name:
-                            experiment_types.add("T2")
+                    name = values[name_column]
+                    compact_name = re.sub(r"[^A-Z0-9]", "", name.upper())
+                    if "15N" in compact_name:
+                        experiment_types.update(
+                            _relaxation_types_from_experiment_name(name)
+                        )
             data_line_number += 1
 
         return experiment_types
@@ -157,10 +196,17 @@ def spin_relaxation_types_explicitly_marked_15n(star_data):
     return experiment_types
 
 
-def is_backbone_15n_measurement(atom_type, isotope, allow_missing=False):
+def is_backbone_15n_measurement(
+    atom_type,
+    isotope,
+    atom_id=None,
+    allow_missing=False,
+):
     """Return whether atom annotations identify a backbone 15N measurement."""
 
     missing_values = (".", "?")
+    if atom_id is not None and atom_id not in ("N", *missing_values):
+        return False
     if atom_type == "N" and isotope in ("15", *missing_values):
         return True
     if isotope == "15" and atom_type in ("N", *missing_values):
@@ -202,6 +248,10 @@ def match_spin_relaxation_experiments(bmrb_experiments, experiment_ids):
             experiments_by_id[experiment_id]
             for experiment_id in referenced_ids
             if experiment_id in experiments_by_id
+            and is_experiment_name_compatible(
+                data_type,
+                experiments_by_id[experiment_id].get("Name", ""),
+            )
         ]
         for data_type, referenced_ids in experiment_ids.items()
     }

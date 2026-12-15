@@ -725,6 +725,7 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
             "comp_tag": "_T1.Comp_ID",
             "value_tag": "_T1.Val",
             "error_tag": "_T1.Val_err",
+            "atom_id_tag": "_T1.Atom_ID",
             "atom_type_tag": "_T1.Atom_type",
             "isotope_tag": "_T1.Atom_isotope_number",
         },
@@ -736,6 +737,7 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
             "comp_tag": "_T2.Comp_ID",
             "value_tag": "_T2.T2_val",
             "error_tag": "_T2.T2_val_err",
+            "atom_id_tag": "_T2.Atom_ID",
             "atom_type_tag": "_T2.Atom_type",
             "isotope_tag": "_T2.Atom_isotope_number",
         },
@@ -747,6 +749,7 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
             "comp_tag": "_Heteronucl_NOE.Comp_ID_1",
             "value_tag": "_Heteronucl_NOE.Val",
             "error_tag": "_Heteronucl_NOE.Val_err",
+            "atom_id_tag": "_Heteronucl_NOE.Atom_ID_1",
             "atom_type_tag": "_Heteronucl_NOE.Atom_type_1",
             "isotope_tag": "_Heteronucl_NOE.Atom_isotope_number_1",
         },
@@ -778,6 +781,7 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
     )
 
     results = {}
+    result_sources = {}
 
     # ---------------------------------------------------------
     # Split into saveframes
@@ -813,6 +817,8 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
     # ---------------------------------------------------------
 
     for saveframe in saveframes:
+
+        saveframe_name = saveframe[0].strip().removeprefix("save_")
 
         # Check that this is the correct type of saveframe
         frequency_line = None
@@ -920,7 +926,11 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
         value_index = tags.index(info["value_tag"])
         error_index = tags.index(info["error_tag"])
 
-        
+        atom_id_index = (
+            tags.index(info["atom_id_tag"])
+            if info["atom_id_tag"] in tags
+            else None
+        )
         atom_type_index = tags.index(info["atom_type_tag"])
         isotope_index = tags.index(info["isotope_tag"])
         
@@ -929,6 +939,7 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
         # -----------------------------------------------------
 
         i = data_start
+        skipped_zero_rates = []
 
         while i < len(saveframe):
 
@@ -964,12 +975,14 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
             value_string = values[value_index]
             error_string = values[error_index]
 
+            atom_id = "." if atom_id_index is None else values[atom_id_index]
             atom_type = values[atom_type_index]
             isotope = values[isotope_index]
 
             if not is_backbone_15n_measurement(
                 atom_type,
                 isotope,
+                atom_id=atom_id,
                 allow_missing=allow_missing_annotations,
             ):
                 i += 1
@@ -1020,6 +1033,11 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
                     # R1/R2 -> T1/T2
                     old_value = value
 
+                    if old_value == 0:
+                        skipped_zero_rates.append(f"{seq_id}{comp_id}")
+                        i += 1
+                        continue
+
                     value = 1.0 / old_value
 
                     if error is not None:
@@ -1036,6 +1054,11 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
 
                     old_value = value
 
+                    if old_value == 0:
+                        skipped_zero_rates.append(f"{seq_id}{comp_id}")
+                        i += 1
+                        continue
+
                     value = 1.0 / (old_value * 1000.0)
 
                     if error is not None:
@@ -1043,9 +1066,9 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
 
                 else:
 
-                    print(
-                        f"WARNING: Unknown units '{units}' "
-                        f"for {datatype}, using value directly"
+                    raise ValueError(
+                        f"BMRB {BMRBid} uses unsupported units '{units}' "
+                        f"for {datatype} in saveframe {saveframe_name}"
                     )
 
             # -------------------------------------------------
@@ -1054,15 +1077,36 @@ def extract_relaxation_data_from_BMRB(BMRBid, datatype):
 
             residue = f"{seq_id}{comp_id}"
 
-            if magnetic_field not in results:
-                results[magnetic_field] = {}
-
-            results[magnetic_field][residue] = {
+            measurement = {
                 "value": value,
                 "error": error,
             }
+            result_key = (magnetic_field, residue)
+
+            if magnetic_field not in results:
+                results[magnetic_field] = {}
+
+            existing = results[magnetic_field].get(residue)
+            if existing is not None and existing != measurement:
+                previous_saveframe = result_sources[result_key]
+                raise ValueError(
+                    f"BMRB {BMRBid} contains multiple {datatype} datasets "
+                    f"for residue {residue} at field {magnetic_field}; "
+                    f"saveframes {previous_saveframe} and {saveframe_name} "
+                    "cannot both be represented by spin_relaxation_times.yaml"
+                )
+
+            results[magnetic_field][residue] = measurement
+            result_sources[result_key] = saveframe_name
 
             i += 1
+
+        if skipped_zero_rates:
+            print(
+                f"WARNING: Skipped {len(skipped_zero_rates)} zero relaxation "
+                f"rates for BMRB {BMRBid}, {datatype}, field {magnetic_field}, "
+                f"saveframe {saveframe_name}"
+            )
 
     return results
 
@@ -1168,7 +1212,11 @@ def extract_data_from_BMRB_old(ID, datatype):
     return []
 
 
-def get_spin_relaxation_conditions_from_BMRB(BMRBid, experiment_ids):
+def get_spin_relaxation_conditions_from_BMRB(
+    BMRBid,
+    experiment_ids,
+    measured_types=None,
+):
     """Store metadata for the relaxation experiments referenced by NMR-STAR."""
 
     response = requests.get(
@@ -1190,6 +1238,10 @@ def get_spin_relaxation_conditions_from_BMRB(BMRBid, experiment_ids):
         "T2": "T2_metadata.yaml",
         "hetNOE": "hetNOE_metadata.yaml",
     }
+    if measured_types is None:
+        measured_types = set(metadata_files)
+    else:
+        measured_types = set(measured_types)
 
     matched_experiments = match_spin_relaxation_experiments(
         bmrb_experiments,
@@ -1201,6 +1253,13 @@ def get_spin_relaxation_conditions_from_BMRB(BMRBid, experiment_ids):
         matches = matched_experiments.get(data_type, [])
 
         if not matches:
+            if data_type not in measured_types:
+                print(
+                    f"INFO: No {data_type} measurements found for BMRB "
+                    f"{BMRBid}; metadata is not required"
+                )
+                continue
+
             print(
                 f"WARNING: No {data_type} metadata found for BMRB {BMRBid} "
                 f"and experiment IDs {referenced_ids}"
@@ -1655,6 +1714,12 @@ def get_spin_relaxations_from_BMRB(BMRBid):
         "Experimental data stored in ",
         experimental_spin_relaxation_times_file
     )
+
+    return {
+        data_type
+        for data_type, fields in experimental_data_tmp.items()
+        if any(residues for residues in fields.values())
+    }
 
 
 

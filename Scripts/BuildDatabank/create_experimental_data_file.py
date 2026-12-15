@@ -15,8 +15,12 @@ def import_spin_relaxation(bmrb_id):
 
     star_file = download_NMR_star_file(bmrb_id)
     experiment_ids = extract_spin_relaxation_experiment_ids_from_star(star_file)
-    get_spin_relaxations_from_BMRB(bmrb_id)
-    get_spin_relaxation_conditions_from_BMRB(bmrb_id, experiment_ids)
+    measured_types = get_spin_relaxations_from_BMRB(bmrb_id)
+    get_spin_relaxation_conditions_from_BMRB(
+        bmrb_id,
+        experiment_ids,
+        measured_types,
+    )
     extract_fasta_from_bmrb(bmrb_id, "spin_relaxation")
     print("Spin relaxations fetched")
 
